@@ -3,20 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mika AI — Your Offline-First AI Assistant for Windows</title>
-    <meta name="description" content="Mika AI is a free, local-first AI assistant for Windows powered by Llama 3 and Stable Diffusion, now expanding with Cloud API integrations such as the Anthropic Claude API for advanced cloud-backed features.">
+    <title>Mika AI — Open-Source, Offline-First AI Desktop Studio (Windows, Linux &amp; macOS)</title>
+    <meta name="description" content="Mika AI Open Source (v1.0.4) is a free, private, cross-platform AI desktop studio for Windows, Linux, and macOS. Run local GGUF models like Gemma 4 offline or connect Gemini, Claude, OpenAI, DeepSeek, Groq & OpenRouter — with a built-in Python Sandbox.">
     <meta name="theme-color" content="#020617">
     <link rel="icon" href="logo.png" type="image/png">
-
-    <!-- Canonical Tag (Google Search Console-এর ডুপ্লিকেট পেজ সমস্যার সমাধান) -->
     <link rel="canonical" href="https://mika-ai.xyz/">
 
-    <meta property="og:title" content="Mika AI — Your Offline-First AI Assistant">
-    <meta property="og:description" content="Chat, generate images and video locally on your own PC. Free, private, and now hybrid with Cloud API integrations.">
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:title" content="Mika AI Open Source (v1.0.4) — Offline-First &amp; Cloud AI Desktop Studio">
+    <meta property="og:description" content="Run local GGUF models like Gemma 4 with zero internet, plug in Gemini, Claude &amp; OpenAI in one click, and run Python charts locally. Free &amp; MIT Open Source for Windows, Linux &amp; macOS.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mika-ai.xyz/">
-    <meta property="og:image" content="https://mika-ai.xyz/dashboard.png">
+    <meta property="og:image" content="https://mika-ai.xyz/social-preview.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mika AI Open Source — Offline-First AI Desktop Studio">
+    <meta name="twitter:description" content="Local GGUF models + 1-click Cloud APIs + Built-in Python Sandbox. Free MIT Open Source for Windows, Linux &amp; macOS.">
+    <meta name="twitter:image" content="https://mika-ai.xyz/social-preview.png">
 
     <script>
         (function () {
@@ -35,14 +39,14 @@
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BBY76S5SD7"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BBY76S5SD7');
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-BBY76S5SD7');
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -63,41 +67,36 @@
                         card: '#1e293b'
                     },
                     animation: {
-                        'bounce-slow': 'bounce 3s infinite',
                         'blob': 'blob 22s infinite alternate',
-                        'fade-in-up': 'fadeInUp 0.9s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 0.85s cubic-bezier(.2,.8,.2,1) forwards',
                         'float': 'float 6s ease-in-out infinite',
-                        'shimmer': 'shimmer 3s linear infinite',
+                        'shimmer': 'shimmer 6s linear infinite',
                         'pulse-ring': 'pulseRing 2.5s ease-out infinite',
                     },
                     keyframes: {
                         blob: {
                             '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(50px, -50px) scale(1.2)' },
-                            '66%': { transform: 'translate(-30px, 40px) scale(0.85)' },
+                            '33%': { transform: 'translate(48px, -44px) scale(1.18)' },
+                            '66%': { transform: 'translate(-28px, 36px) scale(0.88)' },
                             '100%': { transform: 'translate(0px, 0px) scale(1)' },
                         },
                         fadeInUp: {
-                            'from': { opacity: '0', transform: 'translateY(30px)' },
+                            'from': { opacity: '0', transform: 'translateY(26px)' },
                             'to': { opacity: '1', transform: 'translateY(0)' },
                         },
                         float: {
                             '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-12px)' },
+                            '50%': { transform: 'translateY(-10px)' },
                         },
                         shimmer: {
                             '0%': { backgroundPosition: '-200% center' },
                             '100%': { backgroundPosition: '200% center' },
                         },
                         pulseRing: {
-                            '0%': { transform: 'scale(0.9)', opacity: '0.7' },
-                            '70%': { transform: 'scale(1.5)', opacity: '0' },
-                            '100%': { transform: 'scale(1.5)', opacity: '0' },
+                            '0%': { transform: 'scale(0.9)', opacity: '0.75' },
+                            '70%': { transform: 'scale(1.65)', opacity: '0' },
+                            '100%': { transform: 'scale(1.65)', opacity: '0' },
                         }
-                    },
-                    boxShadow: {
-                        'glow': '0 0 80px -20px rgba(16, 185, 129, 0.45)',
-                        'soft': '0 20px 50px -25px rgba(2, 6, 23, 0.25)',
                     }
                 }
             }
@@ -107,86 +106,82 @@
     <style>
         html { -webkit-text-size-adjust: 100%; }
         body {
-            font-family: 'Inter', 'Segoe UI', sans-serif;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
             -webkit-font-smoothing: antialiased;
-            transition: background-color .4s ease, color .4s ease;
+            transition: background-color .35s ease, color .35s ease;
         }
+        [id] { scroll-margin-top: 118px; }
 
-        /* ---------- Anchor offset for the floating navbar ---------- */
-        [id] { scroll-margin-top: 130px; }
-
-        /* ---------- Glass surfaces (theme aware) ---------- */
         .glass-nav {
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(22px) saturate(180%);
             -webkit-backdrop-filter: blur(22px) saturate(180%);
             border: 1px solid rgba(15, 23, 42, 0.08);
-            box-shadow: 0 12px 40px -16px rgba(15, 23, 42, 0.22);
-            transition: background .4s ease, border-color .4s ease, box-shadow .4s ease;
+            box-shadow: 0 12px 40px -16px rgba(15, 23, 42, 0.16);
+            transition: background .35s ease, border-color .35s ease, box-shadow .35s ease, top .3s ease;
         }
         .dark .glass-nav {
-            background: rgba(15, 23, 42, 0.68);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 12px 44px -14px rgba(0, 0, 0, 0.6);
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 14px 44px -14px rgba(0, 0, 0, 0.65);
         }
 
         .glass-card {
             position: relative;
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.84);
             backdrop-filter: blur(18px) saturate(160%);
             -webkit-backdrop-filter: blur(18px) saturate(160%);
-            border: 1px solid rgba(15, 23, 42, 0.07);
-            box-shadow: 0 18px 44px -28px rgba(15, 23, 42, 0.3);
-            transition: transform .45s cubic-bezier(.2,.8,.2,1), background .4s ease, border-color .4s ease, box-shadow .45s ease;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 18px 46px -28px rgba(15, 23, 42, 0.24);
+            transition: transform .4s cubic-bezier(.2,.8,.2,1), background .35s ease, border-color .35s ease, box-shadow .4s ease;
         }
         .dark .glass-card {
-            background: rgba(30, 41, 59, 0.42);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            box-shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.8);
+            background: rgba(15, 23, 42, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 54px -30px rgba(0, 0, 0, 0.82);
         }
         .glass-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-5px);
             border-color: rgba(16, 185, 129, 0.45);
-            box-shadow: 0 26px 60px -30px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 26px 60px -30px rgba(16, 185, 129, 0.30);
         }
         .dark .glass-card:hover {
-            background: rgba(30, 41, 59, 0.62);
-            box-shadow: 0 26px 70px -34px rgba(16, 185, 129, 0.35);
+            background: rgba(30, 41, 59, 0.68);
         }
-
-        /* Subtle top highlight line on cards */
         .glass-card::before {
             content: '';
             position: absolute;
             inset: 0 0 auto 0;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(16,185,129,.5), transparent);
+            background: linear-gradient(90deg, transparent, rgba(16,185,129,.55), transparent);
             opacity: 0;
-            transition: opacity .4s ease;
+            transition: opacity .35s ease;
         }
         .glass-card:hover::before { opacity: 1; }
 
-        /* ---------- Typography accents ---------- */
         .gradient-text {
-            background: linear-gradient(100deg, #10b981, #3b82f6 55%, #8b5cf6);
+            background: linear-gradient(100deg, #10b981, #38bdf8 50%, #6366f1);
             background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: shimmer 6s linear infinite;
         }
-        .hero-glow { box-shadow: 0 0 90px -24px rgba(16, 185, 129, 0.35); }
+        .hero-glow {
+            box-shadow: 0 0 110px -24px rgba(16, 185, 129, 0.38), 0 28px 80px -24px rgba(2, 6, 23, 0.55);
+        }
+        .walkthrough-glow {
+            box-shadow: 0 28px 90px -26px rgba(15, 23, 42, 0.28), 0 0 80px -30px rgba(59, 130, 246, 0.25);
+        }
 
-        /* ---------- Scroll reveal ---------- */
         .reveal {
             opacity: 0;
-            transform: translateY(34px);
-            transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+            transform: translateY(28px);
+            transition: opacity .75s cubic-bezier(.2,.8,.2,1), transform .75s cubic-bezier(.2,.8,.2,1);
             will-change: opacity, transform;
         }
         .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-        /* ---------- Nav underline micro-interaction ---------- */
         .nav-link { position: relative; }
         .nav-link::after {
             content: '';
@@ -197,25 +192,22 @@
             background: linear-gradient(90deg, #10b981, #3b82f6);
             transform: scaleX(0);
             transform-origin: left;
-            transition: transform .35s cubic-bezier(.2,.8,.2,1);
+            transition: transform .3s cubic-bezier(.2,.8,.2,1);
         }
         .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
 
-        /* ---------- Theme toggle knob ---------- */
         .theme-knob {
-            transition: transform .45s cubic-bezier(.2,.8,.2,1), background .4s ease;
+            transition: transform .4s cubic-bezier(.2,.8,.2,1), background .35s ease;
         }
         .dark .theme-knob { transform: translateX(26px); }
 
-        /* ---------- Buttons ---------- */
         .btn-primary {
             background-image: linear-gradient(110deg, #10b981, #059669 50%, #0ea5e9);
             background-size: 200% auto;
-            transition: background-position .6s ease, transform .3s ease, box-shadow .3s ease;
+            transition: background-position .55s ease, transform .25s ease, box-shadow .25s ease;
         }
-        .btn-primary:hover { background-position: right center; transform: translateY(-3px); }
+        .btn-primary:hover { background-position: right center; transform: translateY(-2px); }
 
-        /* ---------- Scrollbar ---------- */
         ::-webkit-scrollbar { width: 9px; }
         ::-webkit-scrollbar-track { background: #e2e8f0; }
         ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 6px; }
@@ -234,44 +226,51 @@
 
     <!-- ===================== AMBIENT BACKGROUND ===================== -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <div class="absolute top-0 -left-40 w-[520px] h-[520px] bg-primary/25 dark:bg-primary/20 rounded-full blur-[130px] animate-blob"></div>
-        <div class="absolute bottom-0 -right-40 w-[520px] h-[520px] bg-blue-500/20 dark:bg-blue-600/20 rounded-full blur-[130px] animate-blob" style="animation-delay: 5s;"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[640px] bg-purple-500/10 dark:bg-purple-600/10 rounded-full blur-[130px] animate-blob" style="animation-delay: 10s;"></div>
-        <div class="absolute inset-0 opacity-[0.035] dark:opacity-[0.05]" style="background-image: linear-gradient(rgba(100,116,139,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(100,116,139,.6) 1px, transparent 1px); background-size: 56px 56px;"></div>
+        <div class="absolute top-0 -left-40 w-[520px] h-[520px] bg-primary/20 dark:bg-primary/18 rounded-full blur-[130px] animate-blob"></div>
+        <div class="absolute bottom-0 -right-40 w-[540px] h-[540px] bg-sky-400/20 dark:bg-blue-600/20 rounded-full blur-[130px] animate-blob" style="animation-delay: 5s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] bg-indigo-500/10 dark:bg-indigo-600/12 rounded-full blur-[130px] animate-blob" style="animation-delay: 10s;"></div>
+        <div class="absolute inset-0 opacity-[0.035] dark:opacity-[0.045]" style="background-image: linear-gradient(rgba(100,116,139,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(100,116,139,.6) 1px, transparent 1px); background-size: 56px 56px;"></div>
     </div>
 
     <!-- ===================== NAVBAR ===================== -->
     <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 glass-nav rounded-2xl">
-        <div class="px-5 sm:px-8">
-            <div class="flex items-center justify-between h-[72px]">
+        <div class="px-5 sm:px-7">
+            <div class="flex items-center justify-between h-[70px]">
 
                 <a href="#top" class="flex items-center gap-3 group" aria-label="Mika AI home">
-                    <img src="logo.png" alt="Mika AI Logo" class="w-10 h-10 rounded-xl shadow-lg group-hover:rotate-[10deg] group-hover:scale-105 transition-transform duration-300">
-                    <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900 dark:text-white">Mika AI</span>
+                    <img src="logo.png" alt="Mika AI Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-md group-hover:rotate-[8deg] group-hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">Mika AI</span>
+                        <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/15 text-primary-deep dark:text-primary border border-primary/25">v1.0.4</span>
+                    </div>
                 </a>
 
                 <div class="hidden lg:flex items-center gap-7">
-                    <a href="#about" class="nav-link text-sm font-semibold text-slate-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">About</a>
+                    <a href="#walkthrough" class="nav-link text-sm font-semibold text-slate-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Walkthrough</a>
                     <a href="#features" class="nav-link text-sm font-semibold text-slate-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Features</a>
+                    <a href="#download" class="nav-link text-sm font-semibold text-slate-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Download</a>
                     <a href="#requirements" class="nav-link text-sm font-semibold text-slate-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Requirements</a>
-                    <a href="#products" class="text-sm font-bold text-amber-600 dark:text-yellow-400 hover:text-amber-700 dark:hover:text-yellow-300 transition border border-amber-400/40 dark:border-yellow-500/30 px-3 py-1.5 rounded-full bg-amber-400/10 dark:bg-yellow-500/10">Products</a>
+                    <a href="#privacy" class="nav-link text-sm font-semibold text-slate-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Privacy</a>
                     <a href="#contact" class="nav-link text-sm font-semibold text-slate-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Contact</a>
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-3">
-
-                    <!-- Theme toggle -->
                     <button id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle light and dark mode"
-                        class="relative w-[56px] h-[30px] rounded-full bg-slate-200 dark:bg-slate-700/70 border border-slate-300/70 dark:border-white/10 flex items-center px-[3px] transition-colors duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70">
+                        class="relative w-[56px] h-[30px] rounded-full bg-slate-200 dark:bg-slate-700/70 border border-slate-300/70 dark:border-white/10 flex items-center px-[3px] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70">
                         <span class="theme-knob w-[24px] h-[24px] rounded-full bg-white dark:bg-slate-900 shadow-md flex items-center justify-center">
                             <i class="fas fa-sun text-[11px] text-amber-500 dark:hidden"></i>
                             <i class="fas fa-moon text-[11px] text-primary hidden dark:block"></i>
                         </span>
                     </button>
 
-                    <a href="https://www.buymeacoffee.com/Mika_AI" target="_blank" rel="noopener"
-                       class="hidden sm:inline-flex items-center bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-slate-900 px-5 py-2.5 rounded-xl text-sm font-bold transition transform hover:scale-105 shadow-lg shadow-amber-500/25">
-                        <i class="fas fa-mug-hot mr-2"></i>Donate
+                    <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener"
+                       class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-slate-800 dark:text-white bg-slate-200/70 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 border border-slate-300/60 dark:border-white/10 transition">
+                        <i class="fab fa-github text-base"></i> GitHub
+                    </a>
+
+                    <a href="#download"
+                       class="hidden md:inline-flex items-center gap-2 btn-primary text-white px-4 py-2 rounded-xl text-sm font-bold shadow-lg shadow-primary/25">
+                        <i class="fas fa-download text-xs"></i> Download
                     </a>
 
                     <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"
@@ -284,14 +283,15 @@
             <!-- Mobile menu -->
             <div id="mobileMenu" class="lg:hidden hidden pb-5 border-t border-slate-200/70 dark:border-white/10 mt-1 pt-4">
                 <div class="flex flex-col gap-1">
-                    <a href="#about" class="mobile-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">About</a>
-                    <a href="#features" class="mobile-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">Features</a>
-                    <a href="#requirements" class="mobile-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">Requirements</a>
-                    <a href="#products" class="mobile-link px-4 py-3 rounded-xl text-sm font-semibold text-amber-600 dark:text-yellow-400 hover:bg-amber-50 dark:hover:bg-yellow-500/10 transition">Products</a>
-                    <a href="#privacy" class="mobile-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">Privacy</a>
-                    <a href="#contact" class="mobile-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">Contact</a>
-                    <a href="https://www.buymeacoffee.com/Mika_AI" target="_blank" rel="noopener" class="mobile-link mt-2 px-4 py-3 rounded-xl text-sm font-bold text-center bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-900">
-                        <i class="fas fa-mug-hot mr-2"></i>Support Mika AI
+                    <a href="#walkthrough" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">Walkthrough</a>
+                    <a href="#features" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">Features</a>
+                    <a href="#download" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-semibold text-primary-deep dark:text-primary hover:bg-primary/10 transition">Download v1.0.4</a>
+                    <a href="#requirements" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">Requirements</a>
+                    <a href="#privacy" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">Privacy</a>
+                    <a href="#contact" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">Contact</a>
+                    <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener"
+                       class="mobile-link mt-2 px-4 py-3 rounded-xl text-sm font-bold text-center bg-slate-900 dark:bg-white text-white dark:text-slate-900">
+                        <i class="fab fa-github mr-2"></i>Star on GitHub
                     </a>
                 </div>
             </div>
@@ -299,89 +299,107 @@
     </nav>
 
     <!-- ===================== HERO ===================== -->
-    <header id="top" class="relative pt-36 pb-20 sm:pt-44 sm:pb-28">
+    <header id="top" class="relative pt-32 pb-16 sm:pt-40 sm:pb-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
 
-            <div class="animate-fade-in-up inline-flex items-center gap-2 px-4 py-2 mb-7 text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-primary-deep dark:text-primary bg-primary/10 rounded-full border border-primary/25 backdrop-blur-md">
+            <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/tag/v1.0.4" target="_blank" rel="noopener"
+               class="animate-fade-in-up inline-flex items-center gap-2.5 px-4 py-2 mb-7 text-xs font-bold tracking-wide text-primary-deep dark:text-primary bg-primary/10 hover:bg-primary/15 rounded-full border border-primary/25 backdrop-blur-md transition">
                 <span class="relative flex w-2 h-2">
                     <span class="absolute inline-flex w-full h-full rounded-full bg-primary animate-pulse-ring"></span>
                     <span class="relative inline-flex w-2 h-2 rounded-full bg-primary"></span>
                 </span>
-                Infinite within Limits
-            </div>
+                MIKA AI OPEN SOURCE v1.0.4 &middot; MIT LICENSE
+                <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
 
-            <h1 class="animate-fade-in-up text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-7 leading-[1.08]" style="animation-delay: .1s;">
-                Mika AI — Your Ultimate
-                <span class="block mt-2 gradient-text">Offline AI Assistant.</span>
+            <h1 class="animate-fade-in-up text-4xl sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-tight mb-6 leading-[1.06]" style="animation-delay: .08s;">
+                Cloud Power.
+                <span class="block mt-1 gradient-text">Offline Privacy.</span>
             </h1>
 
-            <p class="animate-fade-in-up text-lg sm:text-xl text-slate-600 dark:text-gray-300 max-w-3xl mx-auto mb-5 leading-relaxed" style="animation-delay: .2s;">
-                Create unlimited images, videos and intelligent conversations &mdash; entirely on your own machine, with no internet required. Optimized for standard PCs. <strong class="text-slate-900 dark:text-white">100% free &amp; private.</strong>
+            <p class="animate-fade-in-up text-base sm:text-xl text-slate-600 dark:text-gray-300 max-w-3xl mx-auto mb-9 leading-relaxed" style="animation-delay: .16s;">
+                Your open-source, offline-first AI desktop studio for <strong class="text-slate-900 dark:text-white">Windows, Linux, and macOS</strong>. Run local GGUF models like <strong class="text-slate-900 dark:text-white">Gemma 4</strong> with zero internet &mdash; or plug in <strong class="text-slate-900 dark:text-white">Gemini, Claude, OpenAI, DeepSeek, Groq &amp; OpenRouter</strong> in one click, with a built-in Python Sandbox.
             </p>
 
-            <p class="animate-fade-in-up text-sm text-slate-500 dark:text-gray-500 mb-10" style="animation-delay: .26s;">
-                Local-first by default &middot; Optional Cloud API integrations (Anthropic Claude) for advanced features
-            </p>
-
-            <div class="animate-fade-in-up flex justify-center gap-4 flex-col sm:flex-row mb-14 px-2" style="animation-delay: .32s;">
-                <a href="https://drive.google.com/file/d/1vkcZ2SwqPo5jz1rkP_F1lla3odz-9BcX/view?usp=sharing" target="_blank" rel="noopener"
-                   class="btn-primary group relative inline-flex items-center justify-center px-8 py-4 text-base sm:text-lg font-bold text-white rounded-full shadow-xl shadow-primary/30 hover:shadow-primary/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40">
-                    <i class="fab fa-windows mr-3 text-xl"></i>
-                    Download Mika AI v1.0
-                    <span class="absolute -top-3 -right-3 bg-rose-500 text-white text-[11px] px-3 py-1 rounded-full font-bold animate-bounce-slow shadow-lg">Free</span>
+            <!-- Primary Smart OS CTA + GitHub -->
+            <div class="animate-fade-in-up flex justify-center items-center gap-3.5 sm:gap-4 flex-col sm:flex-row mb-6 px-2" style="animation-delay: .24s;">
+                <a id="heroDownloadBtn"
+                   href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/latest"
+                   target="_blank" rel="noopener"
+                   class="btn-primary w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base sm:text-lg font-bold text-white rounded-full shadow-xl shadow-primary/30 hover:shadow-primary/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40">
+                    <i id="heroDownloadIcon" class="fas fa-download mr-3 text-lg"></i>
+                    <span id="heroDownloadLabel">Download Mika AI v1.0.4</span>
                 </a>
 
-                <a href="#features"
-                   class="inline-flex items-center justify-center px-8 py-4 text-base sm:text-lg font-semibold rounded-full transition-all duration-300 text-slate-700 dark:text-gray-200 bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 backdrop-blur-md hover:-translate-y-1">
-                    Explore Features <i class="fas fa-arrow-down ml-3 text-sm"></i>
+                <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener"
+                   class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 text-base sm:text-lg font-semibold rounded-full transition-all duration-300 text-slate-800 dark:text-gray-100 bg-white/85 dark:bg-white/5 border border-slate-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/10 backdrop-blur-md hover:-translate-y-0.5">
+                    <i class="fab fa-github mr-2.5 text-xl"></i>
+                    View Source on GitHub
                 </a>
             </div>
 
-            <div class="animate-fade-in-up flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-slate-500 dark:text-gray-400 mb-16" style="animation-delay: .4s;">
-                <span><i class="fas fa-circle-check text-primary mr-2"></i>No subscription</span>
-                <span><i class="fas fa-circle-check text-primary mr-2"></i>No account required</span>
-                <span><i class="fas fa-circle-check text-primary mr-2"></i>Runs on 8 GB RAM</span>
-                <span><i class="fas fa-circle-check text-primary mr-2"></i>Windows 10 &amp; 11</span>
+            <div class="animate-fade-in-up flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-gray-400 mb-14" style="animation-delay: .3s;">
+                <span><i class="fas fa-circle-check text-primary mr-1.5"></i>Zero Python or Node setup</span>
+                <span><i class="fas fa-circle-check text-primary mr-1.5"></i>100% Free &amp; MIT Open Source</span>
+                <span><i class="fas fa-circle-check text-primary mr-1.5"></i>Windows &middot; Linux &middot; macOS</span>
+                <a href="#download" class="font-semibold text-primary-deep dark:text-primary hover:underline">All 3 OS installers &darr;</a>
             </div>
 
-            <div class="animate-fade-in-up relative max-w-5xl mx-auto rounded-[2.5rem] p-2 sm:p-3 bg-gradient-to-b from-white/60 dark:from-white/10 to-transparent backdrop-blur-xl border border-slate-200/70 dark:border-white/10 hero-glow" style="animation-delay: .5s;">
-                <img src="dashboard.png" alt="Mika AI dashboard interface" loading="lazy" class="relative rounded-[2rem] shadow-2xl w-full border border-slate-200/60 dark:border-white/5">
+            <!-- HERO LAUNCH VIDEO (10.3s Dark Eclipse Teaser) -->
+            <div class="animate-fade-in-up relative max-w-5xl mx-auto rounded-[1.75rem] sm:rounded-[2.25rem] p-2 sm:p-3 bg-gradient-to-b from-slate-200/80 dark:from-white/15 to-transparent backdrop-blur-xl border border-slate-200/80 dark:border-white/10 hero-glow" style="animation-delay: .38s;">
+                <div class="relative rounded-[1.35rem] sm:rounded-[1.75rem] overflow-hidden bg-[#05070B] aspect-video">
+                    <video id="heroVideo"
+                           src="mika-ai-eclipse-10s.mp4"
+                           poster="social-preview.png"
+                           autoplay muted loop playsinline preload="metadata"
+                           class="w-full h-full object-cover block">
+                        Your browser does not support HTML5 video.
+                    </video>
+
+                    <!-- Sleek floating video sound/play controls -->
+                    <div class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 flex items-center gap-2 z-10">
+                        <button id="heroMuteBtn" type="button" aria-label="Unmute hero video"
+                                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold text-white bg-black/65 hover:bg-black/85 border border-white/15 backdrop-blur-md transition">
+                            <i id="heroMuteIcon" class="fas fa-volume-xmark"></i>
+                            <span id="heroMuteText">Sound Off</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- ===================== ABOUT ===================== -->
-    <section id="about" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-black/20 border-y border-slate-200/70 dark:border-white/5">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <!-- ===================== FULL PRODUCT WALKTHROUGH ===================== -->
+    <section id="walkthrough" class="py-20 sm:py-28 bg-slate-100/70 dark:bg-black/25 border-y border-slate-200/70 dark:border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12 reveal">
-                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">About the platform</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">What is Mika AI?</h2>
+                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">30-Second Product Tour</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">See Mika AI in Action</h2>
+                <p class="text-slate-600 dark:text-gray-400 max-w-2xl mx-auto text-base sm:text-lg">
+                    Switch effortlessly between offline GGUF models and cloud APIs, analyze CSV files in the built-in Python Sandbox, and keep every file strictly on your machine.
+                </p>
             </div>
 
-            <div class="glass-card p-7 sm:p-10 rounded-[2rem] reveal">
-                <p class="text-base sm:text-lg text-slate-600 dark:text-gray-300 leading-relaxed mb-5">
-                    Mika AI is a powerful, all-in-one artificial intelligence suite built for Windows. Unlike tools that depend on expensive subscriptions and constant cloud usage, <strong class="text-slate-900 dark:text-white">Mika AI runs locally on your own computer</strong> &mdash; your data never has to leave your device.
-                </p>
-                <p class="text-base sm:text-lg text-slate-600 dark:text-gray-300 leading-relaxed mb-5">
-                    It combines <span class="font-semibold text-primary">Llama 3</span> for conversation, reasoning and code with <span class="font-semibold text-blue-600 dark:text-blue-400">Stable Diffusion</span> for image and video generation, delivering a premium creative workflow at zero cost. Whether you are a student, creator or researcher, Mika AI is built to empower you.
-                </p>
-                <p class="text-base sm:text-lg text-slate-600 dark:text-gray-300 leading-relaxed">
-                    Local execution is the foundation, not the ceiling. Mika AI is evolving into a <strong class="text-slate-900 dark:text-white">hybrid AI platform</strong>: alongside the on-device Llama 3 and Stable Diffusion engines, we are integrating <span class="font-semibold text-primary">Cloud API</span> providers &mdash; beginning with the <span class="font-semibold text-primary">Anthropic Claude API</span> &mdash; to deliver advanced reasoning, long-context document analysis and agentic workflows that exceed consumer hardware limits. Users choose the right engine per task: stay fully offline for privacy and zero cost, or enable cloud-backed intelligence on demand.
-                </p>
+            <div class="reveal relative rounded-[1.75rem] sm:rounded-[2.25rem] p-2 sm:p-3 bg-white/80 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 walkthrough-glow">
+                <!-- Minimal desktop window bar -->
+                <div class="flex items-center justify-between px-4 py-2.5 mb-2 rounded-t-2xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/70 dark:border-white/5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-gray-400">Mika AI Desktop Studio &mdash; Light Mode Tour (30s)</span>
+                    <span class="text-[11px] font-bold text-primary-deep dark:text-primary">1080p 60fps</span>
+                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-9 pt-8 border-t border-slate-200/80 dark:border-white/10">
-                    <div class="text-center">
-                        <p class="text-2xl sm:text-3xl font-extrabold gradient-text">99%</p>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-gray-400 mt-1">Tasks processed on-device</p>
-                    </div>
-                    <div class="text-center">
-                        <p class="text-2xl sm:text-3xl font-extrabold gradient-text">$0</p>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-gray-400 mt-1">Subscription cost, forever</p>
-                    </div>
-                    <div class="text-center">
-                        <p class="text-2xl sm:text-3xl font-extrabold gradient-text">Hybrid</p>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-gray-400 mt-1">Local engines + Cloud APIs</p>
-                    </div>
+                <div class="relative rounded-2xl overflow-hidden bg-white dark:bg-slate-950 aspect-video">
+                    <video id="walkthroughVideo"
+                           src="mika-ai-light-pro.mp4"
+                           poster="social-preview.png"
+                           controls playsinline preload="metadata"
+                           class="w-full h-full object-cover block">
+                        Your browser does not support HTML5 video.
+                    </video>
                 </div>
             </div>
         </div>
@@ -391,87 +409,177 @@
     <section id="features" class="py-20 sm:py-28 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-14 reveal">
-                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Capabilities</p>
-                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Key Features</h2>
-                <p class="text-slate-500 dark:text-gray-400 max-w-xl mx-auto">Everything you need in one lightweight application &mdash; with cloud power available when you want it.</p>
+                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Built for Everyday &amp; Power Users</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Everything in One Native Studio</h2>
+                <p class="text-slate-500 dark:text-gray-400 max-w-2xl mx-auto text-base sm:text-lg">
+                    No complex terminal setup. Install once, download any GGUF model with a single click, or bring your favorite Cloud API keys.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
 
-                <article class="glass-card p-7 sm:p-8 rounded-[2rem] reveal">
-                    <div class="w-14 h-14 bg-blue-500/15 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fas fa-comments"></i>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">Smart Chat (Llama 3)</h3>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">Intelligent conversation, coding assistance and creative writing powered by Llama 3 &mdash; completely offline and unlimited.</p>
-                </article>
-
-                <article class="glass-card p-7 sm:p-8 rounded-[2rem] reveal" style="transition-delay: .07s;">
-                    <div class="w-14 h-14 bg-purple-500/15 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fas fa-paint-brush"></i>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">AI Image Generation</h3>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">Turn text into stunning visuals instantly with Stable Diffusion v1.5. No credits, no watermarks, no generation limits.</p>
-                </article>
-
-                <article class="glass-card p-7 sm:p-8 rounded-[2rem] reveal" style="transition-delay: .14s;">
-                    <div class="w-14 h-14 bg-rose-500/15 text-rose-600 dark:text-red-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">Video Generation <span class="text-[10px] align-middle uppercase tracking-wider bg-rose-500/15 text-rose-600 dark:text-red-400 px-2 py-0.5 rounded-full ml-1">Beta</span></h3>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">Convert static images into short motion clips with the built-in image-to-video pipeline.</p>
-                </article>
-
-                <article class="glass-card p-7 sm:p-8 rounded-[2rem] reveal">
-                    <div class="w-14 h-14 bg-emerald-500/15 text-emerald-600 dark:text-green-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">Deep Research</h3>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">Ask complex questions and receive structured, in-depth answers with sources whenever you are connected.</p>
-                </article>
-
-                <article class="glass-card p-7 sm:p-8 rounded-[2rem] reveal ring-1 ring-primary/25" style="transition-delay: .07s;">
+                <article class="glass-card p-7 sm:p-8 rounded-[1.75rem] reveal ring-1 ring-primary/25">
                     <div class="w-14 h-14 bg-primary/15 text-primary rounded-2xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fas fa-cloud-arrow-up"></i>
+                        <i class="fas fa-microchip"></i>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">Hybrid Cloud AI <span class="text-[10px] align-middle uppercase tracking-wider bg-primary/15 text-primary px-2 py-0.5 rounded-full ml-1">v1.1</span></h3>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">Local by default &mdash; or opt into Cloud API integrations such as the <span class="font-semibold text-primary">Anthropic Claude API</span> for deeper reasoning, long-context document analysis and agentic task execution.</p>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">Hybrid Local + Cloud Engine</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
+                        Run local GGUF models like <strong class="text-slate-900 dark:text-white">Gemma 4 E2B</strong>, Qwen2.5-VL, DeepSeek-R1 &amp; Phi-4 via <code class="text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">llama.cpp</code>, or plug in <strong class="text-slate-900 dark:text-white">Gemini, Claude, OpenAI, DeepSeek, Groq &amp; OpenRouter</strong> in one click.
+                    </p>
                 </article>
 
-                <article class="glass-card p-7 sm:p-8 rounded-[2rem] reveal" style="transition-delay: .14s;">
-                    <div class="w-14 h-14 bg-amber-500/15 text-amber-600 dark:text-yellow-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                <article class="glass-card p-7 sm:p-8 rounded-[1.75rem] reveal" style="transition-delay: .06s;">
+                    <div class="w-14 h-14 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">Built-in Python Sandbox</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
+                        Write and execute Python code offline with <code class="text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">numpy</code>, <code class="text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">pandas</code>, and live <code class="text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">matplotlib</code> charts &mdash; zero cloud upload, zero separate environment setup.
+                    </p>
+                </article>
+
+                <article class="glass-card p-7 sm:p-8 rounded-[1.75rem] reveal" style="transition-delay: .12s;">
+                    <div class="w-14 h-14 bg-sky-500/15 text-sky-600 dark:text-sky-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">Universal Model Hub</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
+                        Browse curated Vision, Voice (Whisper), and Reasoning models with live Hardware Fit scoring, inspect any Hugging Face GGUF repo with auto <code class="text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">mmproj</code> pairing, and resume crash-safe downloads.
+                    </p>
+                </article>
+
+                <article class="glass-card p-7 sm:p-8 rounded-[1.75rem] reveal">
+                    <div class="w-14 h-14 bg-purple-500/15 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-photo-film"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">Multimodal Images &amp; Video</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
+                        Paste screenshots directly with <kbd class="text-xs px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-white/10 font-mono">Ctrl+V</kbd>, drag up to 20 images or videos with an in-app video player, and automatically extract keyframes for local Vision models.
+                    </p>
+                </article>
+
+                <article class="glass-card p-7 sm:p-8 rounded-[1.75rem] reveal" style="transition-delay: .06s;">
+                    <div class="w-14 h-14 bg-amber-500/15 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">Autonomous `@` Studios &amp; Compare</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
+                        Compare two models side-by-side in Compare Mode, invoke <code class="text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">@desktop</code> DeskDive with a Floating Voice HUD, Knowledge Graph RAG, SQL Analyst, Slide Decks, and Document Parser.
+                    </p>
+                </article>
+
+                <article class="glass-card p-7 sm:p-8 rounded-[1.75rem] reveal" style="transition-delay: .12s;">
+                    <div class="w-14 h-14 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
                         <i class="fas fa-shield-halved"></i>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">Private by Default</h3>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">No accounts and no prompt tracking. Your chats, images and files never leave your PC unless you explicitly enable a cloud feature.</p>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">100% Local Data &amp; Privacy Mode</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
+                        Chats, SQLite memory, <code class="text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">.env</code> keys, and models stay strictly on your own machine. Switch on Temporary Chat Violet Privacy Mode for zero-history sessions.
+                    </p>
                 </article>
+
             </div>
         </div>
     </section>
 
-    <!-- ===================== PRODUCTS ===================== -->
-    <section id="products" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-black/20 border-y border-slate-200/70 dark:border-white/5">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-            <div class="mb-10 reveal">
-                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Also by the founder</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">More from Kazi Abir</h2>
+    <!-- ===================== DIRECT DOWNLOAD v1.0.4 ===================== -->
+    <section id="download" class="py-20 sm:py-28 bg-slate-100/70 dark:bg-black/25 border-y border-slate-200/70 dark:border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Official Release &middot; v1.0.4</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Download Mika AI Free</h2>
+                <p class="text-slate-600 dark:text-gray-400 max-w-2xl mx-auto text-base sm:text-lg">
+                    Self-contained native desktop installers &mdash; no Python, no Node.js, and no terminal required.
+                </p>
             </div>
 
-            <div class="glass-card p-9 sm:p-12 rounded-[2.5rem] group relative overflow-hidden reveal">
-                <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-pink-500/10 dark:from-purple-900/30 dark:to-pink-900/30 opacity-0 group-hover:opacity-100 transition duration-700"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 mb-10">
 
-                <div class="relative z-10">
-                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl flex items-center justify-center text-3xl text-white mb-7 shadow-xl shadow-purple-500/30 animate-float">
-                        <i class="fas fa-layer-group"></i>
+                <!-- Windows Card -->
+                <div id="card-windows" class="glass-card p-7 sm:p-8 rounded-[2rem] flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 bg-blue-500/15 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center text-3xl">
+                                <i class="fab fa-windows"></i>
+                            </div>
+                            <span class="os-badge hidden text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/15 text-primary-deep dark:text-primary border border-primary/30">Detected OS</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-1">Windows</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mb-5">Windows 10 &amp; 11 (64-bit) &middot; 265 MB</p>
+                        <p class="text-xs text-slate-500 dark:text-gray-400 leading-relaxed mb-6 p-3.5 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200/60 dark:border-white/5">
+                            <strong class="text-slate-700 dark:text-gray-200">First-run tip:</strong> If Windows SmartScreen appears on the unsigned open-source installer, click <strong>More info &rarr; Run anyway</strong>.
+                        </p>
                     </div>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Zerixa Studio</h3>
-                    <p class="text-base sm:text-xl text-slate-600 dark:text-gray-300 mb-8 max-w-lg mx-auto leading-relaxed">Discover the latest project &mdash; a new platform built for creative innovation.</p>
-
-                    <a href="https://kaziabirdev.github.io/zerixa/" target="_blank" rel="noopener"
-                       class="inline-flex items-center px-9 py-4 text-base sm:text-lg font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 rounded-full hover:shadow-xl hover:shadow-purple-500/40 hover:-translate-y-1 transition-all duration-300">
-                        Visit Zerixa Studio <i class="fas fa-arrow-up-right-from-square ml-3 text-sm"></i>
+                    <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/download/v1.0.4/Mika-AI-Windows-Setup.exe"
+                       target="_blank" rel="noopener"
+                       class="btn-primary w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl text-sm font-bold text-white shadow-lg shadow-primary/25">
+                        <i class="fas fa-download"></i> Download .exe (Windows)
                     </a>
                 </div>
+
+                <!-- Linux Card -->
+                <div id="card-linux" class="glass-card p-7 sm:p-8 rounded-[2rem] flex flex-col justify-between reveal" style="transition-delay: .07s;">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center text-3xl">
+                                <i class="fab fa-linux"></i>
+                            </div>
+                            <span class="os-badge hidden text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/15 text-primary-deep dark:text-primary border border-primary/30">Detected OS</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-1">Linux</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mb-5">x86_64 AppImage &middot; 439 MB</p>
+                        <p class="text-xs text-slate-500 dark:text-gray-400 leading-relaxed mb-6 p-3.5 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200/60 dark:border-white/5">
+                            <strong class="text-slate-700 dark:text-gray-200">First-run tip:</strong> Make executable with <code class="font-mono text-[11px] text-primary-deep dark:text-primary">chmod +x Mika-AI-Linux-x86_64.AppImage</code>, then double-click or run it.
+                        </p>
+                    </div>
+                    <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/download/v1.0.4/Mika-AI-Linux-x86_64.AppImage"
+                       target="_blank" rel="noopener"
+                       class="btn-primary w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl text-sm font-bold text-white shadow-lg shadow-primary/25">
+                        <i class="fas fa-download"></i> Download .AppImage (Linux)
+                    </a>
+                </div>
+
+                <!-- macOS Card -->
+                <div id="card-macos" class="glass-card p-7 sm:p-8 rounded-[2rem] flex flex-col justify-between reveal" style="transition-delay: .14s;">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center text-3xl">
+                                <i class="fab fa-apple"></i>
+                            </div>
+                            <span class="os-badge hidden text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/15 text-primary-deep dark:text-primary border border-primary/30">Detected OS</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-1">macOS</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mb-5">Universal Disk Image (.dmg) &middot; 413 MB</p>
+                        <p class="text-xs text-slate-500 dark:text-gray-400 leading-relaxed mb-6 p-3.5 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200/60 dark:border-white/5">
+                            <strong class="text-slate-700 dark:text-gray-200">First-run tip:</strong> Drag <strong>Mika AI</strong> into Applications; on first launch, <strong>Right-click &rarr; Open</strong> to approve the unsigned app.
+                        </p>
+                    </div>
+                    <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/download/v1.0.4/Mika-AI-macOS.dmg"
+                       target="_blank" rel="noopener"
+                       class="btn-primary w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl text-sm font-bold text-white shadow-lg shadow-primary/25">
+                        <i class="fas fa-download"></i> Download .dmg (macOS)
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Persistent Data Guarantee + All Releases Link -->
+            <div class="glass-card p-6 sm:p-7 rounded-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 reveal">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-primary/15 text-primary flex items-center justify-center text-lg shrink-0 mt-0.5">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base mb-1">Your Chats &amp; Models Persist Across Every Update</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
+                            Data stays safely in your OS user directory (<code class="font-mono text-xs">%LOCALAPPDATA%\MikaAI\</code> on Windows, <code class="font-mono text-xs">~/.local/share/MikaAI/</code> on Linux, <code class="font-mono text-xs">~/Library/Application Support/MikaAI/</code> on macOS).
+                        </p>
+                    </div>
+                </div>
+                <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/latest" target="_blank" rel="noopener"
+                   class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-slate-800 dark:text-white bg-slate-200/70 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 border border-slate-300/60 dark:border-white/10 transition">
+                    <i class="fab fa-github"></i> View Latest Release &amp; SHA-256
+                </a>
             </div>
         </div>
     </section>
@@ -480,113 +588,154 @@
     <section id="requirements" class="py-20 sm:py-24">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-12 reveal">
-                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Before you install</p>
+                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Before You Install</p>
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">System Requirements</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                 <div class="glass-card p-7 sm:p-8 rounded-[2rem] border-l-4 border-l-amber-500 reveal">
-                    <h3 class="text-lg sm:text-xl font-bold text-amber-600 dark:text-yellow-500 mb-6">Minimum Requirements</h3>
+                    <h3 class="text-lg sm:text-xl font-bold text-amber-600 dark:text-amber-400 mb-6">Minimum (Cloud &amp; Compact Local Models)</h3>
                     <ul class="space-y-4 text-sm sm:text-base text-slate-600 dark:text-gray-300">
-                        <li class="flex items-center"><i class="fab fa-windows w-8 text-slate-400 dark:text-gray-500"></i> Windows 10 or 11 (64-bit)</li>
-                        <li class="flex items-center"><i class="fas fa-microchip w-8 text-slate-400 dark:text-gray-500"></i> Intel Core i5 (8th Gen) / AMD Ryzen 5</li>
-                        <li class="flex items-center"><i class="fas fa-memory w-8 text-slate-400 dark:text-gray-500"></i> 8 GB RAM</li>
-                        <li class="flex items-center"><i class="fas fa-hard-drive w-8 text-slate-400 dark:text-gray-500"></i> 10 GB free space (SSD)</li>
+                        <li class="flex items-center"><i class="fas fa-desktop w-8 text-slate-400 dark:text-gray-500"></i> Windows 10/11, Linux x86_64, or macOS</li>
+                        <li class="flex items-center"><i class="fas fa-microchip w-8 text-slate-400 dark:text-gray-500"></i> Modern 64-bit CPU (x86_64 or Apple Silicon)</li>
+                        <li class="flex items-center"><i class="fas fa-memory w-8 text-slate-400 dark:text-gray-500"></i> 8 GB RAM (runs 2B&ndash;4B GGUF models cleanly)</li>
+                        <li class="flex items-center"><i class="fas fa-hard-drive w-8 text-slate-400 dark:text-gray-500"></i> 2 GB+ free SSD space (plus model weights)</li>
                     </ul>
                 </div>
 
                 <div class="glass-card p-7 sm:p-8 rounded-[2rem] border-l-4 border-l-primary reveal" style="transition-delay: .08s;">
-                    <h3 class="text-lg sm:text-xl font-bold text-primary mb-6">Recommended (Best Performance)</h3>
+                    <h3 class="text-lg sm:text-xl font-bold text-primary mb-6">Recommended (Best Local Performance)</h3>
                     <ul class="space-y-4 text-sm sm:text-base text-slate-600 dark:text-gray-300">
-                        <li class="flex items-center"><i class="fas fa-rocket w-8 text-primary"></i> RAM: 16 GB or higher</li>
-                        <li class="flex items-center"><i class="fas fa-gamepad w-8 text-primary"></i> GPU: NVIDIA graphics card (4 GB VRAM)</li>
-                        <li class="flex items-center"><i class="fas fa-wifi w-8 text-primary"></i> Internet connection for optional Cloud API features</li>
-                        <li class="text-xs sm:text-sm text-slate-400 dark:text-gray-500 pt-2 pl-8">* A GPU is optional, but recommended for faster video generation.</li>
+                        <li class="flex items-center"><i class="fas fa-rocket w-8 text-primary"></i> 16 GB+ RAM for 7B&ndash;12B Reasoning &amp; Vision models</li>
+                        <li class="flex items-center"><i class="fas fa-bolt w-8 text-primary"></i> Dedicated GPU (optional) or Apple Silicon unified memory</li>
+                        <li class="flex items-center"><i class="fas fa-wifi w-8 text-primary"></i> Internet only needed for downloading models or optional Cloud APIs</li>
+                        <li class="text-xs sm:text-sm text-slate-500 dark:text-gray-400 pt-1 pl-8">* Built-in Hardware Fit badges automatically show which models run best on your PC.</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===================== PRIVACY ===================== -->
-    <section id="privacy" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-black/30 border-y border-slate-200/70 dark:border-white/5">
+    <!-- ===================== PRIVACY & OPEN SOURCE ===================== -->
+    <section id="privacy" class="py-20 sm:py-24 bg-slate-100/70 dark:bg-black/30 border-y border-slate-200/70 dark:border-white/5">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-12 reveal">
                 <div class="w-16 h-16 mx-auto rounded-3xl bg-primary/15 text-primary flex items-center justify-center text-3xl mb-6">
                     <i class="fas fa-user-shield"></i>
                 </div>
-                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Privacy Policy</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-5">Your Privacy is Our Priority</h2>
+                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">100% Local &amp; Auditable</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-5">Your Data Never Leaves Your Machine</h2>
                 <p class="text-slate-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-                    Mika AI processes 99% of tasks offline using your computer's hardware. We do not collect, store or sell your chat history, generated images or personal files. All generated content is saved locally in your <code class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-white/10 text-xs">generated_outputs</code> folder.
+                    Mika AI is fully open-source under the <strong class="text-slate-900 dark:text-white">MIT License</strong>. Local chats, Python Sandbox code, memory, <code class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-white/10 text-xs">.env</code> keys, and GGUF models stay strictly on your own disk &mdash; bound only to <code class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-white/10 text-xs">127.0.0.1</code>.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left mb-10">
-                <div class="glass-card p-7 rounded-[2rem] reveal">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div class="glass-card p-7 rounded-[1.75rem] reveal">
                     <div class="w-12 h-12 bg-primary/15 text-primary rounded-2xl flex items-center justify-center text-xl mb-5">
                         <i class="fas fa-database"></i>
                     </div>
-                    <h3 class="text-base sm:text-lg font-bold mb-2">What We Store</h3>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">Nothing personal. Your prompts, chats and media stay on your device. We retain only anonymous, aggregated usage statistics to diagnose crashes and improve stability.</p>
+                    <h3 class="text-base sm:text-lg font-bold mb-2">Zero Telemetry or Accounts</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">No login walls, no prompt tracking, and no cloud storage of your personal conversations. Everything lives in your local OS app-data folder.</p>
                 </div>
 
-                <div class="glass-card p-7 rounded-[2rem] reveal" style="transition-delay: .07s;">
+                <div class="glass-card p-7 rounded-[1.75rem] reveal" style="transition-delay: .07s;">
                     <div class="w-12 h-12 bg-blue-500/15 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center text-xl mb-5">
-                        <i class="fas fa-cloud"></i>
+                        <i class="fas fa-key"></i>
                     </div>
-                    <h3 class="text-base sm:text-lg font-bold mb-2">Optional Cloud Features</h3>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">Cloud API features (such as the Anthropic Claude API) are strictly opt-in. Nothing is transmitted off your PC unless you enable them, and they can be disabled at any time.</p>
+                    <h3 class="text-base sm:text-lg font-bold mb-2">Opt-In Bring-Your-Own Keys</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">Cloud providers (Gemini, Claude, OpenAI, DeepSeek, Groq, OpenRouter) are 100% optional and connect directly from your machine using your own API keys.</p>
                 </div>
 
-                <div class="glass-card p-7 rounded-[2rem] reveal" style="transition-delay: .14s;">
+                <div class="glass-card p-7 rounded-[1.75rem] reveal" style="transition-delay: .14s;">
                     <div class="w-12 h-12 bg-purple-500/15 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center text-xl mb-5">
-                        <i class="fas fa-user-check"></i>
+                        <i class="fas fa-code-branch"></i>
                     </div>
-                    <h3 class="text-base sm:text-lg font-bold mb-2">Your Rights</h3>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">Delete your local data at any time by removing the Mika AI folder. For any privacy request, email <a href="mailto:admin@mika-ai.xyz" class="font-semibold text-primary hover:underline">admin@mika-ai.xyz</a>.</p>
+                    <h3 class="text-base sm:text-lg font-bold mb-2">MIT Open Source</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">Inspect every line of code, build locally, or contribute on <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener" class="font-semibold text-primary hover:underline">GitHub</a>. Free forever for personal and commercial use.</p>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <p class="text-center text-xs text-slate-400 dark:text-gray-500">
-                Last updated: October 2026 &middot; Questions? <a href="mailto:admin@mika-ai.xyz" class="hover:text-primary transition">admin@mika-ai.xyz</a>
-            </p>
+    <!-- ===================== MORE BY FOUNDER ===================== -->
+    <section id="products" class="py-20 sm:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <div class="mb-10 reveal">
+                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Also by Kazi Abir</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Explore Zerixa Studio</h2>
+            </div>
+
+            <div class="glass-card p-9 sm:p-11 rounded-[2.25rem] group relative overflow-hidden reveal">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-pink-500/10 dark:from-purple-900/30 dark:to-pink-900/30 opacity-0 group-hover:opacity-100 transition duration-700"></div>
+                <div class="relative z-10">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl flex items-center justify-center text-3xl text-white mb-6 shadow-xl shadow-purple-500/30 animate-float">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">Zerixa Studio</h3>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-gray-300 mb-7 max-w-lg mx-auto leading-relaxed">Discover another open creative platform crafted by Kazi Abir for modern workflows.</p>
+                    <a href="https://kaziabirdev.github.io/zerixa/" target="_blank" rel="noopener"
+                       class="inline-flex items-center px-8 py-3.5 text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 rounded-full hover:shadow-xl hover:shadow-purple-500/40 hover:-translate-y-0.5 transition-all duration-300">
+                        Visit Zerixa Studio <i class="fas fa-arrow-up-right-from-square ml-2.5 text-sm"></i>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- ===================== CONTACT ===================== -->
-    <section id="contact" class="pt-20 sm:pt-24 pb-10">
+    <section id="contact" class="pt-14 pb-10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <div class="mb-10 reveal">
-                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Get in touch</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Contact &amp; Support</h2>
+                <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">Community &amp; Support</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Get in Touch</h2>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-4 sm:gap-6 mb-8 reveal">
-                <a href="mailto:admin@mika-ai.xyz" class="glass-card px-7 py-4 rounded-full flex items-center gap-3 text-sm sm:text-base font-semibold hover:text-primary transition">
+            <div class="flex flex-wrap justify-center gap-4 mb-8 reveal">
+                <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/issues" target="_blank" rel="noopener"
+                   class="glass-card px-6 py-3.5 rounded-full flex items-center gap-3 text-sm sm:text-base font-semibold hover:text-primary transition">
+                    <i class="fab fa-github text-lg text-primary"></i> GitHub Issues
+                </a>
+                <a href="mailto:admin@mika-ai.xyz"
+                   class="glass-card px-6 py-3.5 rounded-full flex items-center gap-3 text-sm sm:text-base font-semibold hover:text-primary transition">
                     <i class="fas fa-envelope text-primary"></i> admin@mika-ai.xyz
                 </a>
-                <a href="https://wa.me/8801729728454" target="_blank" rel="noopener" class="glass-card px-7 py-4 rounded-full flex items-center gap-3 text-sm sm:text-base font-semibold hover:text-emerald-600 dark:hover:text-green-500 transition">
-                    <i class="fab fa-whatsapp text-xl text-emerald-500"></i> Chat on WhatsApp
+                <a href="https://wa.me/8801729728454" target="_blank" rel="noopener"
+                   class="glass-card px-6 py-3.5 rounded-full flex items-center gap-3 text-sm sm:text-base font-semibold hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+                    <i class="fab fa-whatsapp text-xl text-emerald-500"></i> WhatsApp
                 </a>
             </div>
 
-            <div class="flex justify-center gap-4 mb-14 reveal">
-                <a href="https://x.com/kazi_abir_labs" target="_blank" rel="noopener" aria-label="X (Twitter)" class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-slate-900 hover:text-white dark:hover:bg-black transition transform hover:scale-110">
+            <div class="flex justify-center gap-4 mb-12 reveal">
+                <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener" aria-label="GitHub"
+                   class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 transition transform hover:scale-110">
+                    <i class="fab fa-github text-lg"></i>
+                </a>
+                <a href="https://x.com/kazi_abir_labs" target="_blank" rel="noopener" aria-label="X (Twitter)"
+                   class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-slate-900 hover:text-white dark:hover:bg-black transition transform hover:scale-110">
                     <i class="fab fa-x-twitter text-lg"></i>
                 </a>
-                <a href="https://www.instagram.com/kazi_abir_dev?igsh=NzNlMmQyZG5pZXJi" target="_blank" rel="noopener" aria-label="Instagram" class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-pink-600 hover:text-white hover:border-pink-500 transition transform hover:scale-110">
+                <a href="https://www.instagram.com/kazi_abir_dev?igsh=NzNlMmQyZG5pZXJi" target="_blank" rel="noopener" aria-label="Instagram"
+                   class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-pink-600 hover:text-white transition transform hover:scale-110">
                     <i class="fab fa-instagram text-lg"></i>
                 </a>
             </div>
 
             <div class="glass-card p-8 sm:p-10 rounded-[2rem] max-w-2xl mx-auto reveal">
-                <i class="fas fa-quote-left text-2xl text-primary/50 mb-4"></i>
-                <p class="text-base sm:text-lg text-slate-600 dark:text-gray-300 mb-7 leading-relaxed">This is a student project built with passion. If Mika AI helps you, consider buying me a coffee to support future updates.</p>
-                <a href="https://www.buymeacoffee.com/Mika_AI" target="_blank" rel="noopener"
-                   class="inline-flex items-center bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-slate-900 font-bold py-3.5 px-9 rounded-full transition transform hover:scale-105 shadow-lg shadow-amber-500/25">
-                    <i class="fas fa-mug-hot mr-2"></i> Buy Me a Coffee
-                </a>
+                <i class="fas fa-heart text-2xl text-primary/70 mb-4"></i>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-gray-300 mb-7 leading-relaxed">
+                    Mika AI Open Source is built independently and stays free forever. Star the repository on GitHub or buy me a coffee to support future releases.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3.5">
+                    <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener"
+                       class="inline-flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold py-3.5 px-7 rounded-full transition transform hover:scale-105 shadow-lg">
+                        <i class="fab fa-github"></i> Star on GitHub
+                    </a>
+                    <a href="https://www.buymeacoffee.com/Mika_AI" target="_blank" rel="noopener"
+                       class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-slate-900 font-bold py-3.5 px-7 rounded-full transition transform hover:scale-105 shadow-lg shadow-amber-500/25">
+                        <i class="fas fa-mug-hot"></i> Buy Me a Coffee
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -595,43 +744,44 @@
     <footer class="pt-14 pb-12 border-t border-slate-200/70 dark:border-white/5 mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 mb-12">
-
-                <div class="sm:col-span-1">
+                <div>
                     <div class="flex items-center gap-3 mb-4">
                         <img src="logo.png" alt="Mika AI Logo" class="w-9 h-9 rounded-xl" loading="lazy">
                         <span class="font-extrabold text-xl tracking-tight">Mika AI</span>
                     </div>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">Local-first AI for everyone &mdash; expanding with Cloud API integrations for advanced, cloud-backed intelligence.</p>
+                    <p class="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">
+                        Open-source, offline-first AI desktop studio for Windows, Linux, and macOS. Local GGUF models, 1-click Cloud APIs, and a built-in Python Sandbox.
+                    </p>
                 </div>
 
                 <div>
                     <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-4">Product</h4>
                     <ul class="space-y-3 text-sm text-slate-500 dark:text-gray-400">
+                        <li><a href="#walkthrough" class="hover:text-primary transition">Product Tour</a></li>
                         <li><a href="#features" class="hover:text-primary transition">Features</a></li>
+                        <li><a href="#download" class="hover:text-primary transition">Download v1.0.4</a></li>
                         <li><a href="#requirements" class="hover:text-primary transition">System Requirements</a></li>
-                        <li><a href="https://drive.google.com/file/d/1vkcZ2SwqPo5jz1rkP_F1lla3odz-9BcX/view?usp=sharing" target="_blank" rel="noopener" class="hover:text-primary transition">Download v1.0</a></li>
-                        <li><a href="#products" class="hover:text-primary transition">Zerixa Studio</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-4">Company</h4>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-4">Open Source</h4>
                     <ul class="space-y-3 text-sm text-slate-500 dark:text-gray-400">
-                        <li><a href="#about" class="hover:text-primary transition">About</a></li>
-                        <li><a href="#privacy" class="hover:text-primary transition">Privacy Policy</a></li>
-                        <li><a href="#contact" class="hover:text-primary transition">Contact</a></li>
-                        <li><a href="mailto:admin@mika-ai.xyz" class="hover:text-primary transition">admin@mika-ai.xyz</a></li>
+                        <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener" class="hover:text-primary transition">GitHub Repository</a></li>
+                        <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/latest" target="_blank" rel="noopener" class="hover:text-primary transition">Latest Releases</a></li>
+                        <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/blob/main/LICENSE" target="_blank" rel="noopener" class="hover:text-primary transition">MIT License</a></li>
+                        <li><a href="#privacy" class="hover:text-primary transition">Privacy Guarantee</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-slate-200/70 dark:border-white/5 text-xs sm:text-sm text-slate-400 dark:text-gray-500">
-                <p>&copy; <span id="year">2026</span> Mika AI. All rights reserved.</p>
-                <p>Developed by <span class="text-slate-600 dark:text-gray-400 font-semibold">Kazi Abir</span></p>
+                <p>&copy; <span id="year">2026</span> Mika AI Open Source (MIT License).</p>
+                <p>Built by <span class="text-slate-600 dark:text-gray-300 font-semibold">Kazi Abir</span></p>
                 <div class="flex items-center gap-4">
-                    <a href="#privacy" class="hover:text-primary transition">Privacy</a>
+                    <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener" class="hover:text-primary transition">GitHub</a>
                     <span class="opacity-40">|</span>
-                    <a href="#contact" class="hover:text-primary transition">Contact</a>
+                    <a href="#privacy" class="hover:text-primary transition">Privacy</a>
                     <span class="opacity-40">|</span>
                     <a href="#top" class="hover:text-primary transition">Back to top</a>
                 </div>
@@ -643,7 +793,75 @@
         (function () {
             'use strict';
 
-            /* ---------- Theme toggle ---------- */
+            /* ---------- Smart OS Detection for Hero Download CTA & Card Highlight ---------- */
+            var DOWNLOADS = {
+                windows: {
+                    label: 'Download for Windows (v1.0.4)',
+                    icon: 'fab fa-windows',
+                    url: 'https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/download/v1.0.4/Mika-AI-Windows-Setup.exe',
+                    cardId: 'card-windows'
+                },
+                linux: {
+                    label: 'Download for Linux (v1.0.4)',
+                    icon: 'fab fa-linux',
+                    url: 'https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/download/v1.0.4/Mika-AI-Linux-x86_64.AppImage',
+                    cardId: 'card-linux'
+                },
+                macos: {
+                    label: 'Download for macOS (v1.0.4)',
+                    icon: 'fab fa-apple',
+                    url: 'https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/download/v1.0.4/Mika-AI-macOS.dmg',
+                    cardId: 'card-macos'
+                }
+            };
+
+            function detectOS() {
+                var ua = (navigator.userAgent || '').toLowerCase();
+                var plat = (navigator.platform || '').toLowerCase();
+                if (/android|iphone|ipad|ipod/.test(ua)) return null;
+                if (ua.indexOf('win') !== -1 || plat.indexOf('win') !== -1) return 'windows';
+                if (ua.indexOf('mac') !== -1 || plat.indexOf('mac') !== -1) return 'macos';
+                if (ua.indexOf('linux') !== -1 || plat.indexOf('linux') !== -1) return 'linux';
+                return null;
+            }
+
+            var detected = detectOS();
+            if (detected && DOWNLOADS[detected]) {
+                var info = DOWNLOADS[detected];
+                var heroBtn = document.getElementById('heroDownloadBtn');
+                var heroIcon = document.getElementById('heroDownloadIcon');
+                var heroLabel = document.getElementById('heroDownloadLabel');
+                if (heroBtn) heroBtn.href = info.url;
+                if (heroIcon) heroIcon.className = info.icon + ' mr-3 text-xl';
+                if (heroLabel) heroLabel.textContent = info.label;
+
+                var card = document.getElementById(info.cardId);
+                if (card) {
+                    card.classList.add('ring-2', 'ring-primary/50');
+                    var badge = card.querySelector('.os-badge');
+                    if (badge) badge.classList.remove('hidden');
+                }
+            }
+
+            /* ---------- Hero Video Mute / Unmute Toggle ---------- */
+            var heroVideo = document.getElementById('heroVideo');
+            var muteBtn = document.getElementById('heroMuteBtn');
+            var muteIcon = document.getElementById('heroMuteIcon');
+            var muteText = document.getElementById('heroMuteText');
+
+            if (heroVideo && muteBtn) {
+                muteBtn.addEventListener('click', function () {
+                    heroVideo.muted = !heroVideo.muted;
+                    if (!heroVideo.muted && heroVideo.paused) {
+                        heroVideo.play().catch(function () {});
+                    }
+                    if (muteIcon) muteIcon.className = heroVideo.muted ? 'fas fa-volume-xmark' : 'fas fa-volume-high text-primary';
+                    if (muteText) muteText.textContent = heroVideo.muted ? 'Sound Off' : 'Sound On';
+                    muteBtn.setAttribute('aria-label', heroVideo.muted ? 'Unmute hero video' : 'Mute hero video');
+                });
+            }
+
+            /* ---------- Theme Toggle ---------- */
             var root = document.documentElement;
             var toggle = document.getElementById('themeToggle');
             var themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -665,7 +883,7 @@
             }
             syncTheme();
 
-            /* ---------- Mobile menu ---------- */
+            /* ---------- Mobile Menu ---------- */
             var menuBtn = document.getElementById('menuBtn');
             var menuIcon = document.getElementById('menuIcon');
             var mobileMenu = document.getElementById('mobileMenu');
@@ -688,29 +906,17 @@
                 });
             }
 
-            /* ---------- Navbar elevation on scroll ---------- */
+            /* ---------- Navbar Elevation & Active Section ---------- */
             var navbar = document.getElementById('navbar');
-            function onScroll() {
-                if (!navbar) return;
-                if (window.scrollY > 24) {
-                    navbar.classList.add('shadow-2xl');
-                    navbar.style.top = '0.5rem';
-                } else {
-                    navbar.classList.remove('shadow-2xl');
-                    navbar.style.top = '1rem';
-                }
-                setActiveLink();
-            }
+            var sections = ['walkthrough', 'features', 'download', 'requirements', 'privacy', 'contact'];
 
-            /* ---------- Active nav link highlighting ---------- */
-            var sections = ['about', 'features', 'requirements', 'products', 'contact'];
             function setActiveLink() {
                 var current = '';
                 sections.forEach(function (id) {
                     var el = document.getElementById(id);
                     if (!el) return;
                     var rect = el.getBoundingClientRect();
-                    if (rect.top <= 160 && rect.bottom >= 160) current = id;
+                    if (rect.top <= 180 && rect.bottom >= 180) current = id;
                 });
                 Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (link) {
                     var href = link.getAttribute('href') || '';
@@ -718,10 +924,23 @@
                 });
             }
 
+            function onScroll() {
+                if (navbar) {
+                    if (window.scrollY > 24) {
+                        navbar.classList.add('shadow-2xl');
+                        navbar.style.top = '0.5rem';
+                    } else {
+                        navbar.classList.remove('shadow-2xl');
+                        navbar.style.top = '1rem';
+                    }
+                }
+                setActiveLink();
+            }
+
             window.addEventListener('scroll', onScroll, { passive: true });
             onScroll();
 
-            /* ---------- Scroll reveal ---------- */
+            /* ---------- Scroll Reveal ---------- */
             var revealEls = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
                 var observer = new IntersectionObserver(function (entries) {
@@ -731,14 +950,14 @@
                             observer.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+                }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
                 Array.prototype.forEach.call(revealEls, function (el) { observer.observe(el); });
             } else {
                 Array.prototype.forEach.call(revealEls, function (el) { el.classList.add('is-visible'); });
             }
 
-            /* ---------- Footer year ---------- */
+            /* ---------- Footer Year ---------- */
             var yearEl = document.getElementById('year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
         })();

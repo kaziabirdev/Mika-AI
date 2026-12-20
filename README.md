@@ -1,27 +1,18 @@
-# Mika AI
+# Mika AI Website (`mika-ai.xyz`)
 
-**An all-in-one local AI suite that runs 100% on CPU.**
+Official landing page for **[Mika AI Open Source (`v1.0.4`)](https://github.com/kaziabirdev/Mika-AI-OpenSource)** — the private, offline-first AI desktop studio for **Windows, Linux, and macOS**.
 
-Mika AI brings modern AI tools to an ordinary Windows PC — no GPU, no cloud account, and no data leaving your machine.
+## Live Site
+- **Website:** https://mika-ai.xyz/
+- **Open-Source App Repository:** https://github.com/kaziabirdev/Mika-AI-OpenSource
+- **Latest Releases:** https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/latest
 
-## What it includes
-
-- **Chat** — converse with a local large language model (Llama 3)
-- **Art** — generate images with Stable Diffusion
-- **Video** — create short videos with Stable Video Diffusion
-- **Deep Research** — research topics with AI assistance
-
-## Why offline?
-
-- **Private** — your prompts, files, and creations stay on your device
-- **Free to run** — no subscriptions or per-request cloud costs
-- **Always available** — works without an internet connection
-- **Accessible** — designed for PCs without a dedicated graphics card
-
-## Repository contents
-
-This repository contains the official Mika AI website (`index.html`), branding assets, and project documentation.
+## What's Inside
+- `index.html` — Responsive, zero-build Light/Dark landing page featuring OS-aware direct `v1.0.4` downloads, showcase videos, capabilities overview, and privacy guarantees.
+- `mika-ai-eclipse-10s.mp4` — 10.3s Dark Eclipse hero teaser (`3.4 MB`, H.264 `+faststart`).
+- `mika-ai-light-pro.mp4` — 30s Light Mode SaaS product walkthrough (`5.5 MB`, H.264 `+faststart`).
+- `social-preview.png` — 1280×640 Open Graph & Twitter card banner.
+- `CNAME` — Custom domain configuration (`mika-ai.xyz`) for GitHub Pages.
 
 ## License
-
-See [LICENSE](LICENSE) for details.
+MIT License — Copyright © 2026 **Kazi Abir**. See [LICENSE](LICENSE).
