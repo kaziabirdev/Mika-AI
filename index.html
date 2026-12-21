@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mika AI — The free, open-source offline AI assistant (v1.0.4)</title>
-  <meta name="description" content="Run local GGUF models like Gemma 4, connect 6+ Cloud APIs, and execute Python locally — entirely on your machine. Free MIT open-source desktop app for Windows, Linux &amp; macOS.">
+  <title>Mika AI — Free, Open-Source Offline AI Desktop Studio (v1.0.4)</title>
+  <meta name="description" content="Run local GGUF AI models offline (Gemma 4, llama.cpp), switch to 6+ Cloud APIs (Gemini, Claude, OpenAI, DeepSeek, Groq), and execute code in a local Python Sandbox. Free &amp; MIT Open Source for Windows, Linux, and macOS.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Kazi Abir">
   <meta name="theme-color" content="#09090B" id="metaThemeColor">
   <meta name="color-scheme" content="dark light">
   <script>
@@ -24,17 +26,82 @@
   <link rel="canonical" href="https://mika-ai.xyz/">
 
   <!-- Open Graph / Social Preview -->
-  <meta property="og:title" content="Mika AI — The free, open-source offline AI assistant">
-  <meta property="og:description" content="Run local GGUF models like Gemma 4, connect 6+ Cloud APIs, and execute Python locally — entirely on your machine. Free forever under MIT.">
+  <meta property="og:site_name" content="Mika AI">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Mika AI — Free, Open-Source Offline AI Desktop Studio (v1.0.4)">
+  <meta property="og:description" content="Run local GGUF AI models offline (Gemma 4, llama.cpp), switch to 6+ Cloud APIs (Gemini, Claude, OpenAI, DeepSeek, Groq), and execute code in a local Python Sandbox. Free &amp; MIT Open Source for Windows, Linux, and macOS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mika-ai.xyz/">
   <meta property="og:image" content="https://mika-ai.xyz/social-preview.png">
+  <meta property="og:image:alt" content="Mika AI Open Source desktop studio interface showcasing local GGUF models and Python Sandbox">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mika AI — The free, open-source offline AI assistant">
-  <meta name="twitter:description" content="Local GGUF models + 6+ Cloud APIs (BYOK) + Built-in Python Sandbox. Free &amp; MIT Open Source for Windows, Linux &amp; macOS.">
+  <meta name="twitter:site" content="@kazi_abir_labs">
+  <meta name="twitter:creator" content="@kazi_abir_labs">
+  <meta name="twitter:title" content="Mika AI — Free, Open-Source Offline AI Desktop Studio (v1.0.4)">
+  <meta name="twitter:description" content="Run local GGUF AI models offline (Gemma 4, llama.cpp), switch to 6+ Cloud APIs, and execute code in a local Python Sandbox. Free &amp; MIT Open Source.">
   <meta name="twitter:image" content="https://mika-ai.xyz/social-preview.png">
+
+  <!-- Structured Data (JSON-LD: WebSite + SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mika-ai.xyz/#website",
+        "name": "Mika AI",
+        "alternateName": "Mika AI Open Source",
+        "url": "https://mika-ai.xyz/",
+        "description": "Run local GGUF AI models offline (Gemma 4, llama.cpp), switch to 6+ Cloud APIs (Gemini, Claude, OpenAI, DeepSeek, Groq), and execute code in a local Python Sandbox.",
+        "publisher": {
+          "@type": "Person",
+          "name": "Kazi Abir",
+          "url": "https://github.com/kaziabirdev"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://mika-ai.xyz/#software",
+        "name": "Mika AI",
+        "alternateName": "Mika AI Open Source",
+        "softwareVersion": "1.0.4",
+        "operatingSystem": "Windows, Linux, macOS",
+        "applicationCategory": "DeveloperApplication",
+        "url": "https://mika-ai.xyz/",
+        "downloadUrl": "https://mika-ai.xyz/download.html",
+        "releaseNotes": "https://mika-ai.xyz/changelog.html",
+        "softwareHelp": "https://mika-ai.xyz/docs.html",
+        "image": "https://mika-ai.xyz/social-preview.png",
+        "screenshot": [
+          "https://mika-ai.xyz/screenshots/tour-01-workspace.png",
+          "https://mika-ai.xyz/screenshots/tour-04-sandbox.png",
+          "https://mika-ai.xyz/screenshots/tour-01-light-workspace.png",
+          "https://mika-ai.xyz/screenshots/tour-04-light-sandbox.png"
+        ],
+        "description": "Free, open-source, offline-first AI desktop studio for Windows, Linux, and macOS. Run local GGUF models like Gemma 4 via llama.cpp, connect 6+ Cloud APIs (BYOK), and execute Python locally with numpy, pandas, and matplotlib.",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Kazi Abir",
+          "url": "https://github.com/kaziabirdev"
+        },
+        "sameAs": [
+          "https://github.com/kaziabirdev/Mika-AI-OpenSource",
+          "https://www.producthunt.com/products/mika-ai",
+          "https://www.youtube.com/@MikaAIOpenSource"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BBY76S5SD7"></script>
@@ -2647,10 +2714,10 @@
         </a>
 
         <div class="nav-links">
-          <a href="#features" class="nav-link">Features</a>
+          <a href="features.html" class="nav-link">Features</a>
           <a href="#tour" class="nav-link">Tour</a>
-          <a href="#download" class="nav-link">Download</a>
-          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="docs.html" class="nav-link">Docs</a>
+          <a href="changelog.html" class="nav-link">Changelog</a>
         </div>
       </div>
 
@@ -2683,7 +2750,7 @@
           <span>Product Hunt</span>
         </a>
 
-        <a href="#download" class="nav-cta">Download</a>
+        <a href="download.html" class="nav-cta">Download</a>
 
         <button id="mobileMenuBtn" type="button" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <svg id="mobileMenuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -2699,10 +2766,11 @@
   <!-- Mobile Slide Drawer -->
   <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-links">
-      <a href="#features" class="mobile-nav-link">Features</a>
+      <a href="features.html" class="mobile-nav-link">Features</a>
       <a href="#tour" class="mobile-nav-link">Workspace Tour</a>
-      <a href="#download" class="mobile-nav-link">Download v1.0.4</a>
-      <a href="#faq" class="mobile-nav-link">FAQ</a>
+      <a href="docs.html" class="mobile-nav-link">Documentation</a>
+      <a href="changelog.html" class="mobile-nav-link">Changelog</a>
+      <a href="download.html" class="mobile-nav-link">Download v1.0.4</a>
     </div>
     <button id="mobileThemeToggleBtn" type="button" class="mobile-theme-btn" aria-label="Switch theme">
       <span id="mobileThemeToggleLabel">Switch to Light Mode</span>
@@ -3320,10 +3388,11 @@
         <div>
           <h3 class="footer-col-title">Product</h3>
           <ul class="footer-links">
-            <li><a href="#features">Features</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="download.html">Download v1.0.4</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
             <li><a href="#tour">Workspace Tour</a></li>
-            <li><a href="#download">Download v1.0.4</a></li>
-            <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
 
@@ -3331,7 +3400,7 @@
           <h3 class="footer-col-title">Community</h3>
           <ul class="footer-links">
             <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener">GitHub Repository</a></li>
-            <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/issues" target="_blank" rel="noopener">Report a Bug</a></li>
+            <li><a href="https://www.youtube.com/@MikaAIOpenSource" target="_blank" rel="noopener">YouTube Channel</a></li>
             <li><a href="https://www.producthunt.com/products/mika-ai" target="_blank" rel="noopener">Product Hunt</a></li>
             <li><a href="https://x.com/kazi_abir_labs" target="_blank" rel="noopener">X (Twitter)</a></li>
           </ul>
@@ -3341,9 +3410,9 @@
           <h3 class="footer-col-title">Resources</h3>
           <ul class="footer-links">
             <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/tag/v1.0.4" target="_blank" rel="noopener">Release v1.0.4</a></li>
+            <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/issues" target="_blank" rel="noopener">Report a Bug</a></li>
             <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
             <li><a href="mailto:admin@mika-ai.xyz">admin@mika-ai.xyz</a></li>
-            <li><a href="https://www.buymeacoffee.com/Mika_AI" target="_blank" rel="noopener">Buy Me a Coffee</a></li>
           </ul>
         </div>
       </div>

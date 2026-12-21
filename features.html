@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mika AI Features — Offline GGUF, Cloud APIs &amp; Python Sandbox</title>
+  <meta name="description" content="Explore Mika AI Open Source features: offline local GGUF engine (Gemma 4, llama.cpp), 6+ Cloud APIs (BYOK), AST-guarded local Python Sandbox with Matplotlib, and native Dark &amp; Light Mode UI.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#09090B" id="metaThemeColor">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mika-site-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          var m = document.getElementById('metaThemeColor');
+          if (m) m.setAttribute('content', '#FFFFFF');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="logo-mark.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="logo-mark.png?v=2">
+  <link rel="canonical" href="https://mika-ai.xyz/features.html">
+
+  <meta property="og:site_name" content="Mika AI">
+  <meta property="og:title" content="Mika AI Features — Offline GGUF, Cloud APIs &amp; Python Sandbox">
+  <meta property="og:description" content="Local GGUF inference via llama.cpp, 6+ BYOK Cloud APIs, offline Python Sandbox with live Matplotlib plots, and clean Dark &amp; Light UI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mika-ai.xyz/features.html">
+  <meta property="og:image" content="https://mika-ai.xyz/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mika AI Features — Offline GGUF, Cloud APIs &amp; Python Sandbox">
+  <meta name="twitter:description" content="Everything inside Mika AI Open Source v1.0.4: offline GGUF models, 6+ Cloud APIs, Python Sandbox, and Dark/Light themes.">
+  <meta name="twitter:image" content="https://mika-ai.xyz/social-preview.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mika-ai.xyz/" },
+      { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://mika-ai.xyz/features.html" }
+    ]
+  }
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BBY76S5SD7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BBY76S5SD7');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-subpage.css">
+</head>
+<body>
+  <div class="page-ambient" aria-hidden="true"></div>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="brand" aria-label="Mika AI Home">
+          <img src="logo-mark.png?v=2" alt="Mika AI logo" class="brand-icon" width="28" height="28">
+          <span>Mika AI</span>
+        </a>
+        <div class="nav-links">
+          <a href="features.html" class="nav-link active" aria-current="page">Features</a>
+          <a href="index.html#tour" class="nav-link">Tour</a>
+          <a href="docs.html" class="nav-link">Docs</a>
+          <a href="changelog.html" class="nav-link">Changelog</a>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button id="themeToggleBtn" type="button" class="nav-icon-btn theme-toggle-btn" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener" class="nav-icon-btn nav-github-btn" aria-label="Mika AI on GitHub" title="GitHub Repository">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+        </a>
+        <a href="https://www.producthunt.com/products/mika-ai" target="_blank" rel="noopener" class="ph-badge" aria-label="Mika AI on Product Hunt">
+          <span class="ph-dot" aria-hidden="true">P</span>
+          <span>Product Hunt</span>
+        </a>
+        <a href="download.html" class="nav-cta">Download</a>
+        <button id="mobileMenuBtn" type="button" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="mobileMenuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="features.html" class="mobile-nav-link">Features</a>
+      <a href="docs.html" class="mobile-nav-link">Documentation</a>
+      <a href="changelog.html" class="mobile-nav-link">Changelog</a>
+      <a href="download.html" class="mobile-nav-link">Download v1.0.4</a>
+    </div>
+    <button id="mobileThemeToggleBtn" type="button" class="mobile-theme-btn">
+      <span id="mobileThemeToggleLabel">Switch to Light Mode</span>
+    </button>
+    <div class="mobile-drawer-actions">
+      <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener" class="ph-badge" style="display:inline-flex; flex:1; justify-content:center;">GitHub</a>
+      <a href="https://www.producthunt.com/products/mika-ai" target="_blank" rel="noopener" class="ph-badge" style="display:inline-flex; flex:1; justify-content:center;"><span class="ph-dot" aria-hidden="true">P</span> Product Hunt</a>
+    </div>
+  </div>
+
+  <main>
+    <header class="sub-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Features</span>
+        </nav>
+        <p class="eyebrow">Capabilities &middot; Mika AI v1.0.4</p>
+        <h1 class="sub-title">Offline GGUF models, 6+ Cloud APIs &amp; local Python Sandbox.</h1>
+        <p class="sub-lead">
+          Mika AI brings local LLM privacy, frontier cloud reasoning, and live data computation together inside a single distraction-free desktop studio with native Dark and Light modes.
+        </p>
+      </div>
+    </header>
+
+    <section class="sub-section" aria-labelledby="gguf-heading">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="pill">100% Offline Local Engine</span>
+            <h2 id="gguf-heading" class="sub-h2" style="margin-top:12px;">Local GGUF Engine &amp; Universal Model Hub</h2>
+            <p class="sub-intro">Run open-weights LLMs directly on your CPU, GPU, or Apple Silicon via <code class="inline">llama.cpp</code> with zero internet connection, zero subscriptions, and live Hardware Fit scoring.</p>
+            <ul class="check-list">
+              <li>Supports <strong>Gemma 4 E2B</strong>, <strong>DeepSeek-R1</strong>, <strong>Qwen2.5-VL</strong>, <strong>Phi-4</strong>, and any Hugging Face GGUF repository.</li>
+              <li>Automatic <code class="inline">mmproj</code> pairing for local vision models and crash-safe <code class="inline">.part</code> resumable downloads.</li>
+              <li>Import existing <code class="inline">.gguf</code> weights already on your disk without re-downloading.</li>
+            </ul>
+          </div>
+          <div class="shot-frame">
+            <img src="screenshots/tour-03-chat.png" data-dark-src="screenshots/tour-03-chat.png" data-light-src="screenshots/tour-03-light-chat.png" alt="Mika AI local GGUF model switcher and hybrid chat interface" width="2480" height="1550">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section sub-section-alt" aria-labelledby="sandbox-heading">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;">
+          <div class="shot-frame">
+            <img src="screenshots/tour-04-sandbox.png" data-dark-src="screenshots/tour-04-sandbox.png" data-light-src="screenshots/tour-04-light-sandbox.png" alt="Mika AI built-in Python Sandbox running numpy and rendering a live matplotlib chart" width="2480" height="1550">
+          </div>
+          <div>
+            <span class="pill">AST-Guarded Local Execution</span>
+            <h2 id="sandbox-heading" class="sub-h2" style="margin-top:12px;">Built-in Python Sandbox</h2>
+            <p class="sub-intro">Execute Python scripts, inspect CSV/JSON datasets, and render high-DPI Matplotlib charts right inside your conversation — completely offline with zero cloud uploads.</p>
+            <ul class="check-list">
+              <li>Pre-configured with <code class="inline">numpy</code>, <code class="inline">pandas</code>, <code class="inline">scipy</code>, and <code class="inline">matplotlib</code>.</li>
+              <li>Mount local CSV or JSON files in one click and export generated charts as PNGs.</li>
+              <li>Trigger directly with <code class="inline">@sandbox</code> or click <strong>Run in Sandbox</strong> on any Python code block.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" aria-labelledby="cloud-ui-heading">
+      <div class="container">
+        <h2 id="cloud-ui-heading" class="sub-h2">Cloud APIs, Privacy &amp; Native Dark / Light UI</h2>
+        <p class="sub-intro">Switch between air-gapped local inference and frontier cloud reasoning without changing apps or surrendering ownership of your data.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill">BYOK Cloud Mode</span>
+            <h3 class="card-title">6+ Cloud APIs in One Click</h3>
+            <p class="card-text">Connect Google Gemini, Anthropic Claude, OpenAI, DeepSeek, Groq, xAI Grok, or OpenRouter directly from your computer. Zero middleman servers, zero proxy logging, and side-by-side <strong>Compare Mode</strong>.</p>
+          </article>
+          <article class="card">
+            <span class="pill">Adaptive Interface</span>
+            <h3 class="card-title">Clean Dark &amp; Light Modes</h3>
+            <p class="card-text">Switch seamlessly between obsidian Dark Mode and gallery-white Light Mode with 6 Accent Themes (Emerald, Ocean, Violet, Rose, Amber, Slate) and keyboard-first navigation (<code class="inline">&#8984;K</code> search, collapsible rail).</p>
+          </article>
+          <article class="card">
+            <span class="pill">Local-First Privacy</span>
+            <h3 class="card-title">100% On-Device Storage</h3>
+            <p class="card-text">Chats, SQLite memory, <code class="inline">.env</code> API keys, and downloaded GGUF weights stay strictly in your local OS user data directory over <code class="inline">127.0.0.1</code> — plus Temporary Privacy Chat mode that never writes to disk.</p>
+          </article>
+        </div>
+        <div style="margin-top:32px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="download.html" class="btn-primary">Download Mika AI v1.0.4</a>
+          <a href="docs.html" class="btn-secondary">Read Documentation &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="logo-mark.png?v=2" alt="Mika AI logo" class="brand-icon" width="28" height="28">
+            <span>Mika AI</span>
+          </a>
+          <p class="footer-brand-desc">The free, open-source offline AI desktop studio for Windows, Linux, and macOS.</p>
+          <p class="footer-license">&copy; <span id="year">2026</span> Kazi Abir &bull; MIT License</p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Product</h3>
+          <ul class="footer-links">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="download.html">Download v1.0.4</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+            <li><a href="index.html#tour">Workspace Tour</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Community</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://www.youtube.com/@MikaAIOpenSource" target="_blank" rel="noopener">YouTube Channel</a></li>
+            <li><a href="https://www.producthunt.com/products/mika-ai" target="_blank" rel="noopener">Product Hunt</a></li>
+            <li><a href="https://x.com/kazi_abir_labs" target="_blank" rel="noopener">X (Twitter)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/tag/v1.0.4" target="_blank" rel="noopener">Release v1.0.4</a></li>
+            <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/issues" target="_blank" rel="noopener">Report a Bug</a></li>
+            <li><a href="https://github.com/kaziabirdev/Mika-AI-OpenSource/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
+            <li><a href="mailto:admin@mika-ai.xyz">admin@mika-ai.xyz</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="giant-wordmark-wrap" aria-hidden="true">
+      <svg class="giant-wordmark-svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="mikaWordmarkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#34D399" stop-opacity="0.96"/>
+            <stop offset="55%" stop-color="#10B981" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#059669" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        <text x="600" y="242" text-anchor="middle" fill="url(#mikaWordmarkGrad)" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="292" letter-spacing="-12">Mika AI</text>
+      </svg>
+    </div>
+  </footer>
+
+  <script src="site-theme.js"></script>
+</body>
+</html>
