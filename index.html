@@ -855,30 +855,35 @@
       padding: 112px 0;
     }
 
+    .tour-section .container {
+      max-width: 1280px;
+    }
+
     .tour-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.38fr);
-      gap: 48px;
+      grid-template-columns: minmax(300px, 0.9fr) 1.65fr;
+      gap: 36px;
       align-items: start;
     }
 
     .tour-steps {
       display: flex;
       flex-direction: column;
-      gap: 24px;
-      padding-top: 8px;
+      gap: 20px;
+      padding-top: 6px;
       padding-bottom: 48px;
+      min-width: 0;
     }
 
     .tour-step {
-      padding: 28px 26px;
+      padding: 26px 24px;
       border-radius: 20px;
       background: rgba(20, 20, 24, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.06);
       cursor: pointer;
-      transition: background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+      transition: background-color 0.28s ease, border-color 0.28s ease, opacity 0.28s ease, transform 0.28s ease;
       opacity: 0.56;
-      min-height: 215px;
+      min-height: 205px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -924,7 +929,7 @@
     }
 
     .tour-step-title {
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 750;
       letter-spacing: -0.025em;
       color: #FFFFFF;
@@ -933,30 +938,26 @@
     }
 
     .tour-step-desc {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
-      line-height: 1.64;
+      line-height: 1.62;
     }
 
-    /* Sticky Rounded App Window (Right Column) */
+    /* Sticky Rounded App Window (Right Column — 64% wide Retina Viewer) */
     .tour-stage-col {
       position: sticky;
-      top: 100px;
-      min-width: 0;
-    }
-
-    .tour-steps {
+      top: 92px;
       min-width: 0;
     }
 
     .tour-window {
       border-radius: 22px;
-      background: #101015;
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: #0D1117;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow:
-        0 0 0 1px rgba(16, 185, 129, 0.12),
-        0 34px 85px -24px rgba(0, 0, 0, 0.9),
-        0 0 60px -28px rgba(16, 185, 129, 0.26);
+        0 0 0 1px rgba(16, 185, 129, 0.14),
+        0 36px 90px -24px rgba(0, 0, 0, 0.92),
+        0 0 64px -28px rgba(16, 185, 129, 0.28);
       overflow: hidden;
     }
 
@@ -984,13 +985,13 @@
       background: rgba(255, 255, 255, 0.14);
     }
 
-    .window-dots span:nth-child(1) { background: #EF4444; opacity: 0.75; }
-    .window-dots span:nth-child(2) { background: #F59E0B; opacity: 0.75; }
-    .window-dots span:nth-child(3) { background: #10B981; opacity: 0.85; }
+    .window-dots span:nth-child(1) { background: #EF4444; opacity: 0.78; }
+    .window-dots span:nth-child(2) { background: #F59E0B; opacity: 0.78; }
+    .window-dots span:nth-child(3) { background: #10B981; opacity: 0.88; }
 
     .tour-window-label {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
@@ -1012,76 +1013,90 @@
       text-overflow: ellipsis;
     }
 
-    .tour-window-ver {
-      font-size: 0.7rem;
-      color: #71717A;
-      font-family: var(--font-mono);
+    .tour-expand-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       flex-shrink: 0;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tour-expand-icon-btn:hover {
+      color: #FFFFFF;
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.42);
     }
 
     .tour-viewport {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #07090E;
+      aspect-ratio: 16 / 10;
+      background: #070A10;
       overflow: hidden;
+      cursor: zoom-in;
     }
 
     .tour-layer {
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(6px);
+      transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
       pointer-events: none;
     }
 
+    .tour-layer.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .tour-layer img {
       width: 100%;
-      height: 100%;
+      height: auto;
+      min-height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
-    /* Step-specific smooth zoom-crop focal framing */
-    /* 01: Full overview of workspace (chat.png) */
-    .tour-layer[data-layer="1"] {
-      transform: scale(1.04);
-      transform-origin: 50% 50%;
-    }
-    .tour-layer[data-layer="1"].is-visible {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    /* 02: Welcome — Choose Your Engine modal (welcome.png) */
-    .tour-layer[data-layer="2"] {
-      transform: scale(1.22);
-      transform-origin: 50% 50%;
-    }
-    .tour-layer[data-layer="2"].is-visible {
-      opacity: 1;
-      transform: scale(1.42);
-    }
-
-    /* 03: Local & Cloud Model Picker + Active Chat (chat.png) */
-    .tour-layer[data-layer="3"] {
-      transform: scale(1.16);
-      transform-origin: 28% 22%;
-    }
-    .tour-layer[data-layer="3"].is-visible {
-      opacity: 1;
-      transform: scale(1.38);
+    /* Subtle "Click to inspect HD" hover badge */
+    .tour-hd-hint {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9999px;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F4F4F5;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease;
+      pointer-events: none;
     }
 
-    /* 04: Built-in Python Sandbox + Matplotlib chart (sandbox.png) */
-    .tour-layer[data-layer="4"] {
-      transform: scale(1.12);
-      transform-origin: 60% 44%;
-    }
-    .tour-layer[data-layer="4"].is-visible {
+    .tour-viewport:hover .tour-hd-hint,
+    .tour-viewport:focus-visible .tour-hd-hint {
       opacity: 1;
-      transform: scale(1.26);
+      transform: translateY(0);
+      border-color: rgba(16, 185, 129, 0.5);
     }
 
     /* Bottom step progress bar on sticky window */
@@ -1123,6 +1138,133 @@
     .tour-dot-btn.is-active {
       width: 36px;
       background: var(--accent);
+    }
+
+    /* Click-to-Expand HD Lightbox Modal */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 6, 9, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .lightbox-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-dialog {
+      width: min(94vw, 1320px);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0D1117;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 38px 110px -18px rgba(0, 0, 0, 0.95), 0 0 60px -24px rgba(16, 185, 129, 0.3);
+      transform: scale(0.97);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lightbox-backdrop.is-open .lightbox-dialog {
+      transform: scale(1);
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 18px;
+      background: #14141A;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lightbox-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #F4F4F5;
+    }
+
+    .lightbox-counter {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-bright);
+      flex-shrink: 0;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lightbox-btn {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #D4D4D8;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lightbox-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .lightbox-body {
+      position: relative;
+      background: #070A10;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-footer {
+      padding: 11px 18px;
+      background: #121217;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
     }
 
     /* ==========================================================================
@@ -1855,8 +1997,20 @@
         padding: 8px 14px;
       }
 
-      .tour-window-ver {
+      .tour-expand-label {
         display: none;
+      }
+
+      .tour-hd-hint {
+        display: none;
+      }
+
+      .lightbox-backdrop {
+        padding: 12px;
+      }
+
+      .lightbox-footer {
+        font-size: 0.74rem;
       }
 
       .section,
@@ -2256,7 +2410,7 @@
             </button>
           </div>
 
-          <!-- Right Column: Sticky Rounded App Window -->
+          <!-- Right Column: Sticky Rounded App Window (2x Retina 16:10 Viewer) -->
           <div class="tour-stage-col">
             <div class="tour-window">
               <div class="tour-window-bar">
@@ -2267,22 +2421,30 @@
                   <span id="tourStepCounter" class="tour-window-step-pill">01 / 04</span>
                   <span id="tourStepName">One window, zero clutter</span>
                 </div>
-                <span class="tour-window-ver">v1.0.4</span>
+                <button id="tourExpandBtn" type="button" class="tour-expand-icon-btn" aria-label="Expand screenshot full screen">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span class="tour-expand-label">HD</span>
+                </button>
               </div>
 
-              <div class="tour-viewport" id="tourViewport">
+              <div class="tour-viewport" id="tourViewport" role="button" tabindex="0" aria-label="Click to inspect workspace screenshot in HD full screen">
                 <div class="tour-layer is-visible" data-layer="1">
-                  <img src="screenshots/chat.png" alt="Mika AI unified workspace showing sidebar, model picker, and conversation view" width="1920" height="1080">
+                  <img src="screenshots/tour-01-workspace.png" alt="Mika AI full dark workspace showing sidebar, model badge, and active conversation" width="2300" height="1440">
                 </div>
                 <div class="tour-layer" data-layer="2">
-                  <img src="screenshots/welcome.png" alt="Mika AI Choose Your Engine setup dialog for Offline Gemma 4 E2B or Cloud-Only Quick Start" width="1920" height="1080">
+                  <img src="screenshots/tour-02-engine.png" alt="Mika AI Choose Your Engine setup screen with Offline Gemma 4 E2B and Cloud-Only Quick Start cards" width="2200" height="1375">
                 </div>
                 <div class="tour-layer" data-layer="3">
-                  <img src="screenshots/chat.png" alt="Mika AI Local and Cloud model switcher with Hardware Fit ratings and active chat" width="1920" height="1080">
+                  <img src="screenshots/tour-03-chat.png" alt="Mika AI Local and Cloud model switcher side by side with active hybrid chat" width="2480" height="1550">
                 </div>
                 <div class="tour-layer" data-layer="4">
-                  <img src="screenshots/sandbox.png" alt="Mika AI AST-guarded Python Sandbox running numpy and matplotlib benchmark chart offline" width="1920" height="1080">
+                  <img src="screenshots/tour-04-sandbox.png" alt="Mika AI built-in Python Sandbox executing numpy and rendering a high-contrast dark-mode matplotlib chart locally" width="2480" height="1550">
                 </div>
+
+                <span class="tour-hd-hint" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Click to inspect HD</span>
+                </span>
               </div>
 
               <div class="tour-window-footer">
@@ -2645,6 +2807,30 @@
     </div>
   </footer>
 
+  <!-- Click-to-Expand HD Lightbox for Workspace Tour -->
+  <div id="tourLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-title-group">
+          <span id="lightboxCounter" class="lightbox-counter">01 / 04</span>
+          <span id="lightboxTitle">One window, zero clutter</span>
+        </div>
+        <div class="lightbox-actions">
+          <button id="lightboxPrev" type="button" class="lightbox-btn" aria-label="Previous screenshot">&larr;</button>
+          <button id="lightboxNext" type="button" class="lightbox-btn" aria-label="Next screenshot">&rarr;</button>
+          <button id="lightboxClose" type="button" class="lightbox-btn" aria-label="Close HD preview">&times;</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" class="lightbox-img" src="screenshots/tour-01-workspace.png" alt="Mika AI HD Workspace Preview">
+      </div>
+      <div class="lightbox-footer">
+        <span id="lightboxCaption">Full native desktop window &mdash; sidebar, model hub, and chat unified</span>
+        <span>Press Esc to close</span>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -2860,13 +3046,33 @@
       }
 
       /* --------------------------------------------------------------------
-         4. Interactive Sticky Scroll Tour (IntersectionObserver + Click)
+         4. Interactive Sticky Scroll Tour (IntersectionObserver + Click + HD Lightbox)
          -------------------------------------------------------------------- */
       var TOUR_META = {
-        '1': { label: 'One window, zero clutter', caption: 'Full native desktop window — sidebar, model hub, and chat unified' },
-        '2': { label: 'Choose Your Engine', caption: 'Offline Gemma 4 E2B router or 0 MB Cloud-Only Quick Start' },
-        '3': { label: 'Local & Cloud Chat', caption: 'Hardware Fit scoring, 1-click GGUF downloads & live model switcher' },
-        '4': { label: 'Built-in Python Sandbox', caption: 'AST-guarded offline numpy, pandas & live matplotlib charts' }
+        '1': {
+          label: 'One window, zero clutter',
+          caption: 'Full native desktop window — sidebar, model hub, and chat unified',
+          src: 'screenshots/tour-01-workspace.png',
+          alt: 'Mika AI full dark workspace showing sidebar, model badge, and active conversation'
+        },
+        '2': {
+          label: 'Choose Your Engine',
+          caption: 'Offline Gemma 4 E2B router or 0 MB Cloud-Only Quick Start',
+          src: 'screenshots/tour-02-engine.png',
+          alt: 'Mika AI Choose Your Engine setup screen with Offline Gemma 4 E2B and Cloud-Only Quick Start cards'
+        },
+        '3': {
+          label: 'Local & Cloud Chat',
+          caption: 'Hardware Fit scoring, 1-click GGUF downloads & live model switcher',
+          src: 'screenshots/tour-03-chat.png',
+          alt: 'Mika AI Local and Cloud model switcher side by side with active hybrid chat'
+        },
+        '4': {
+          label: 'Built-in Python Sandbox',
+          caption: 'AST-guarded offline numpy, pandas & live matplotlib charts',
+          src: 'screenshots/tour-04-sandbox.png',
+          alt: 'Mika AI built-in Python Sandbox executing numpy and rendering a high-contrast dark-mode matplotlib chart locally'
+        }
       };
 
       var tourSteps = document.querySelectorAll('.tour-step');
@@ -2875,7 +3081,29 @@
       var tourCounter = document.getElementById('tourStepCounter');
       var tourName = document.getElementById('tourStepName');
       var tourCaption = document.getElementById('tourCaption');
+      var tourViewport = document.getElementById('tourViewport');
+      var tourExpandBtn = document.getElementById('tourExpandBtn');
+      var lightbox = document.getElementById('tourLightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxCounter = document.getElementById('lightboxCounter');
+      var lightboxTitle = document.getElementById('lightboxTitle');
+      var lightboxCaption = document.getElementById('lightboxCaption');
+      var lightboxPrev = document.getElementById('lightboxPrev');
+      var lightboxNext = document.getElementById('lightboxNext');
+      var lightboxClose = document.getElementById('lightboxClose');
       var currentStep = '1';
+
+      function syncLightboxContent(stepNum) {
+        var meta = TOUR_META[stepNum];
+        if (!meta) return;
+        if (lightboxImg) {
+          lightboxImg.src = meta.src;
+          lightboxImg.alt = meta.alt;
+        }
+        if (lightboxCounter) lightboxCounter.textContent = '0' + stepNum + ' / 04';
+        if (lightboxTitle) lightboxTitle.textContent = meta.label;
+        if (lightboxCaption) lightboxCaption.textContent = meta.caption;
+      }
 
       function setActiveTourStep(stepNum) {
         if (!TOUR_META[stepNum] || currentStep === stepNum) return;
@@ -2899,7 +3127,54 @@
         if (tourCounter) tourCounter.textContent = '0' + stepNum + ' / 04';
         if (tourName) tourName.textContent = TOUR_META[stepNum].label;
         if (tourCaption) tourCaption.textContent = TOUR_META[stepNum].caption;
+        syncLightboxContent(stepNum);
       }
+
+      function openLightbox() {
+        if (!lightbox) return;
+        syncLightboxContent(currentStep);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function stepLightbox(delta) {
+        var next = ((parseInt(currentStep, 10) - 1 + delta + 4) % 4) + 1;
+        setActiveTourStep(String(next));
+      }
+
+      if (tourViewport) {
+        tourViewport.addEventListener('click', openLightbox);
+        tourViewport.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox();
+          }
+        });
+      }
+      if (tourExpandBtn) tourExpandBtn.addEventListener('click', openLightbox);
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxPrev) lightboxPrev.addEventListener('click', function () { stepLightbox(-1); });
+      if (lightboxNext) lightboxNext.addEventListener('click', function () { stepLightbox(1); });
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox || !lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+      });
 
       tourSteps.forEach(function (stepEl) {
         stepEl.addEventListener('click', function () {
