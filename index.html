@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mika AI — Free, Open-Source Offline AI Desktop Studio (v1.0.4)</title>
-  <meta name="description" content="Run local GGUF AI models offline (Gemma 4, llama.cpp), switch to 6+ Cloud APIs (Gemini, Claude, OpenAI, DeepSeek, Groq), and execute code in a local Python Sandbox. Free &amp; MIT Open Source for Windows, Linux, and macOS.">
+  <meta name="description" content="Run local GGUF AI models offline (Gemma 4, llama.cpp), switch to 7 BYOK Cloud APIs, use 18 built-in autonomous tools across 17 studios (Python Sandbox, GraphRAG, SQL, AI Podcast, DeskDive), and connect plug-and-play MCP extensions. Free &amp; MIT Open Source.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Kazi Abir">
   <meta name="theme-color" content="#09090B" id="metaThemeColor">
@@ -29,7 +29,7 @@
   <meta property="og:site_name" content="Mika AI">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Mika AI — Free, Open-Source Offline AI Desktop Studio (v1.0.4)">
-  <meta property="og:description" content="Run local GGUF AI models offline (Gemma 4, llama.cpp), switch to 6+ Cloud APIs (Gemini, Claude, OpenAI, DeepSeek, Groq), and execute code in a local Python Sandbox. Free &amp; MIT Open Source for Windows, Linux, and macOS.">
+  <meta property="og:description" content="Run local GGUF AI models offline (Gemma 4, llama.cpp), connect 7 BYOK Cloud APIs, use 18 built-in tools across 17 studios, and extend with plug-and-play MCP servers. Free &amp; MIT Open Source.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mika-ai.xyz/">
   <meta property="og:image" content="https://mika-ai.xyz/social-preview.png">
@@ -80,7 +80,13 @@
           "https://mika-ai.xyz/screenshots/tour-01-light-workspace.png",
           "https://mika-ai.xyz/screenshots/tour-04-light-sandbox.png"
         ],
-        "description": "Free, open-source, offline-first AI desktop studio for Windows, Linux, and macOS. Run local GGUF models like Gemma 4 via llama.cpp, connect 6+ Cloud APIs (BYOK), and execute Python locally with numpy, pandas, and matplotlib.",
+        "description": "Free, open-source, offline-first AI desktop studio for Windows, Linux, and macOS. Run local GGUF models like Gemma 4 via llama.cpp, connect 7 BYOK Cloud APIs, use 18 built-in autonomous tools across 17 interactive studios, and extend with plug-and-play Model Context Protocol (MCP) servers.",
+        "featureList": [
+          "Offline local GGUF engine (llama.cpp, Gemma 4, DeepSeek-R1, Qwen2.5-VL, Phi-4, Hugging Face GGUF hub)",
+          "7 BYOK Cloud APIs (Gemini, Claude, OpenAI, Grok, DeepSeek, Groq, OpenRouter) + side-by-side Compare Mode",
+          "18 Built-in Autonomous Tools & 17 Interactive Studios (Python Sandbox, Knowledge Brain GraphRAG, SQL Analyst, Pro Doc OCR, AI Podcast, Slide Deck .PPTX, Motion Video, Git Reviewer, Model Arena, Eval Suite, Multi-Agent Workflows, Live Browser, DeskDive Desktop Control)",
+          "Plug-and-Play Model Context Protocol (MCP) Hub (stdio & HTTP/SSE, Claude Desktop / Cursor JSON import), Custom AI Skills, and Local OpenAI-Compatible API Gateway"
+        ],
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
         "offers": {
@@ -917,6 +923,121 @@
       font-size: 0.92rem;
       color: var(--text-secondary);
       line-height: 1.62;
+    }
+
+    /* Built-in Tools & Extensions Highlight Strip */
+    .tools-strip {
+      margin-top: 24px;
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.085) 0%, var(--card) 52%);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tools-strip-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .tools-strip-copy {
+      max-width: 66ch;
+    }
+
+    .tools-strip-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tools-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid var(--accent-border);
+    }
+
+    .tools-strip-title {
+      font-size: clamp(1.28rem, 2.3vw, 1.62rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .tools-strip-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .tools-strip-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #09090B;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .tools-strip-cta:hover {
+      background: #F4F4F5;
+      transform: translateY(-1px);
+    }
+
+    .tools-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tool-preview-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #E4E4E7;
+    }
+
+    .tool-preview-chip code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+
+    .tool-preview-chip.is-mcp {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: #FFFFFF;
     }
 
     .bento-desc code,
@@ -2289,8 +2410,14 @@
       .trust-card,
       .bento-card,
       .compare-card,
-      .product-card {
+      .product-card,
+      .tools-strip {
         padding: 26px 22px;
+      }
+
+      .tools-strip-cta {
+        width: 100%;
+        justify-content: center;
       }
 
       .os-card-inner {
@@ -2618,6 +2745,36 @@
     html[data-theme="light"] .bento-card:hover {
       background: #FFFFFF;
       box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.1);
+    }
+
+    html[data-theme="light"] .tools-strip {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.08) 0%, #FFFFFF 58%);
+      box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.1);
+    }
+
+    html[data-theme="light"] .tools-strip-title {
+      color: #0F172A;
+    }
+
+    html[data-theme="light"] .tools-strip-cta {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+
+    html[data-theme="light"] .tools-strip-cta:hover {
+      background: #1E293B;
+    }
+
+    html[data-theme="light"] .tool-preview-chip {
+      background: rgba(15, 23, 42, 0.04);
+      border-color: rgba(15, 23, 42, 0.1);
+      color: #1E293B;
+    }
+
+    html[data-theme="light"] .tool-preview-chip.is-mcp {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.36);
+      color: #065F46;
     }
 
     html[data-theme="light"] .squircle-icon {
@@ -3172,11 +3329,45 @@
             <div class="squircle-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
-            <h3 class="bento-title">Open Source &amp; Extensible</h3>
+            <h3 class="bento-title">Open Source &amp; MCP Extensible</h3>
             <p class="bento-desc">
-              Clean React + Python architecture published under the MIT License. Audit every line, customize studios, or build from source on GitHub.
+              Connect plug-and-play <code>MCP</code> servers (<code>stdio</code> &amp; <code>HTTP/SSE</code>), import Claude Desktop/Cursor JSON, create custom Skills, or fork the MIT React + Python codebase.
             </p>
           </article>
+        </div>
+
+        <div class="tools-strip" aria-labelledby="tools-strip-heading">
+          <div class="tools-strip-head">
+            <div class="tools-strip-copy">
+              <div class="tools-strip-badges">
+                <span class="tools-stat-pill">18 Built-in Tools</span>
+                <span class="tools-stat-pill">17 Interactive Studios</span>
+                <span class="tools-stat-pill">MCP Plugin Hub</span>
+              </div>
+              <h3 id="tools-strip-heading" class="tools-strip-title">Built-in Tools &amp; Extensible Plugin Architecture</h3>
+              <p class="tools-strip-desc">
+                Go far beyond plain chat. Let Mika's dual-mode Intent Router invoke 18 built-in tools automatically, summon 24 <code>@</code> commands inline, or plug in any Model Context Protocol (MCP) server in one click.
+              </p>
+            </div>
+            <a href="features.html#tools-suite" class="tools-strip-cta">
+              <span>Explore All Features &amp; Tools</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="tools-chip-row" aria-label="Featured built-in tools and extensions">
+            <span class="tool-preview-chip"><code>@sandbox</code> Python Sandbox</span>
+            <span class="tool-preview-chip"><code>@brain</code> Knowledge Brain (GraphRAG)</span>
+            <span class="tool-preview-chip"><code>@sql</code> SQL &amp; CSV Analyst</span>
+            <span class="tool-preview-chip"><code>@doc</code> Offline Doc &amp; OCR</span>
+            <span class="tool-preview-chip"><code>@podcast</code> AI Podcast (Kokoro)</span>
+            <span class="tool-preview-chip"><code>@slides</code> Slide Deck &amp; .PPTX</span>
+            <span class="tool-preview-chip"><code>@git</code> Local Git Reviewer</span>
+            <span class="tool-preview-chip"><code>@arena</code> Model Arena</span>
+            <span class="tool-preview-chip"><code>@workflow</code> Multi-Agent Crews</span>
+            <span class="tool-preview-chip"><code>@browser</code> Live Browser</span>
+            <span class="tool-preview-chip"><code>@desktop</code> DeskDive + Voice HUD</span>
+            <span class="tool-preview-chip is-mcp"><code>MCP</code> Plug &amp; Play Extensions</span>
+          </div>
         </div>
       </div>
     </section>

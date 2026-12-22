@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mika AI Documentation — Setup, Models &amp; API Keys</title>
-  <meta name="description" content="Quick-start documentation for Mika AI Open Source v1.0.4: install on Windows, Linux, or macOS, run offline GGUF models like Gemma 4, configure Gemini/Claude/Groq API keys, and use the local Python Sandbox.">
+  <title>Mika AI Documentation — Setup, Models, Built-in Tools &amp; MCP Extensions</title>
+  <meta name="description" content="Quick-start documentation for Mika AI Open Source v1.0.4: run offline GGUF models like Gemma 4, configure 7 BYOK Cloud APIs, invoke 18 built-in tools &amp; 17 studios with @ and / commands, and connect plug-and-play MCP extensions.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#09090B" id="metaThemeColor">
   <meta name="color-scheme" content="dark light">
@@ -123,9 +123,9 @@
           <span>Documentation</span>
         </nav>
         <p class="eyebrow">Quick-Start Guide &middot; v1.0.4</p>
-        <h1 class="sub-title">Setup, Local GGUF Models &amp; Cloud API Keys.</h1>
+        <h1 class="sub-title">Setup, Local GGUF Models, Built-in Tools &amp; MCP Extensions.</h1>
         <p class="sub-lead">
-          Get up and running in under two minutes — whether you run Mika AI completely offline with Gemma 4 or bring your own API keys for Gemini, Claude, OpenAI, DeepSeek, Groq, and OpenRouter.
+          Get up and running in under two minutes &mdash; run Mika AI completely offline with Gemma 4, add BYOK Cloud API keys, invoke 18 built-in tools across 17 studios, and extend Mika with plug-and-play MCP servers.
         </p>
       </div>
     </header>
@@ -184,6 +184,40 @@ python launcher.py</pre>
               <a href="download.html" class="btn-primary">Download Native Installers</a>
               <a href="features.html" class="btn-secondary">Explore Features</a>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="tools-and-extensions" aria-labelledby="tools-docs-heading">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <span class="pill">Step 4 &middot; Built-in Tools &amp; Studios</span>
+            <h2 id="tools-docs-heading" class="card-title">Using the 18 Built-in Tools &amp; 17 Studios</h2>
+            <p class="card-text">
+              Mika's Dual-Mode Intent Router automatically triggers the right tool when needed &mdash; or you can summon any capability directly from the chat composer:
+            </p>
+            <ul class="check-list">
+              <li>Type <code class="inline">@</code> to browse all <strong>24 Studio &amp; Agent Commands</strong> (<code class="inline">@brain</code>, <code class="inline">@sql</code>, <code class="inline">@doc</code>, <code class="inline">@podcast</code>, <code class="inline">@slides</code>, <code class="inline">@git</code>, <code class="inline">@browser</code>, <code class="inline">@desktop</code>, <code class="inline">@workflow</code>, <code class="inline">@arena</code>, <code class="inline">@gateway</code>).</li>
+              <li>Type <code class="inline">/</code> for <strong>12 instant Slash Commands</strong> (<code class="inline">/sandbox</code>, <code class="inline">/slides</code>, <code class="inline">/sql</code>, <code class="inline">/podcast</code>, <code class="inline">/git</code>, <code class="inline">/screen</code>, <code class="inline">/workflow</code>, <code class="inline">/doc</code>, <code class="inline">/video</code>, <code class="inline">/graph</code>, <code class="inline">/web</code>, <code class="inline">/motion</code>).</li>
+              <li>Open <strong>Explore Studios</strong> from the sidebar to launch any of the 17 full-screen workspaces or pin your favorites.</li>
+              <li>Enable or disable individual local tools anytime inside <strong>Tools &amp; Skills &rarr; Local Tools</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="pill">Step 5 &middot; MCP &amp; Custom Skills</span>
+            <h2 class="card-title">Adding MCP Extensions, Skills &amp; Offline Engines</h2>
+            <p class="card-text">
+              Extend Mika AI with external tools and reusable personas without touching code:
+            </p>
+            <ul class="check-list">
+              <li><strong>Plug-and-Play MCP Servers:</strong> Go to <strong>Tools &amp; Skills &rarr; Local Tools &rarr; MCP Servers</strong>. Click a Quick-Install Preset (<strong>Filesystem</strong>, <strong>Git</strong>, <strong>Memory Graph</strong>, <strong>Fetch Web</strong>) or click <strong>+ Add Server</strong> to configure a local <code class="inline">stdio</code> or remote <code class="inline">HTTP/SSE</code> server.</li>
+              <li><strong>Import Claude Desktop / Cursor JSON:</strong> Switch to the <strong>Paste JSON</strong> tab and paste any <code class="inline">mcpServers</code> object. Configs save locally to <code class="inline">mcp_servers.json</code> and discovered tools automatically register in Mika's Intent Router.</li>
+              <li><strong>Custom AI Skills:</strong> Open <strong>Tools &amp; Skills &rarr; Custom Skills &rarr; Create Skill</strong> to save reusable system prompts with custom accent colors.</li>
+              <li><strong>Offline Studio Engines:</strong> Manage 1-click local weights for <strong>Whisper STT</strong>, <strong>Kokoro-82M TTS</strong>, and <strong>RapidOCR</strong> under <strong>Settings &rarr; Offline Studio Engines</strong>.</li>
+            </ul>
           </article>
         </div>
       </div>
