@@ -43,7 +43,7 @@
   <meta name="twitter:description" content="Run local GGUF AI models offline (Gemma 4, llama.cpp), switch to 6+ Cloud APIs, and execute code in a local Python Sandbox. Free &amp; MIT Open Source.">
   <meta name="twitter:image" content="https://mika-ai.xyz/social-preview.png">
 
-  <!-- Structured Data (JSON-LD: WebSite + SoftwareApplication) -->
+  <!-- Structured Data (JSON-LD: WebSite + SoftwareApplication + VideoObject) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -103,6 +103,60 @@
           "https://github.com/kaziabirdev/Mika-AI-OpenSource",
           "https://www.producthunt.com/products/mika-ai",
           "https://www.youtube.com/@MikaAIOpenSource"
+        ]
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://mika-ai.xyz/#launch-video",
+        "name": "Mika AI — Free Open-Source Offline AI Desktop Assistant (Local GGUF + Python Sandbox)",
+        "description": "Official 2-minute launch walkthrough of Mika AI Open Source — showcasing the unified AI workspace, offline Gemma 4 GGUF inference, Cloud APIs, built-in Python Sandbox, and free download.",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/cEQUN6Yk2hw",
+        "contentUrl": "https://www.youtube.com/watch?v=cEQUN6Yk2hw",
+        "thumbnailUrl": "https://i.ytimg.com/vi/cEQUN6Yk2hw/maxresdefault.jpg",
+        "duration": "PT2M10S",
+        "uploadDate": "2026-12-21",
+        "isAccessibleForFree": true,
+        "publisher": {
+          "@type": "Person",
+          "name": "Kazi Abir",
+          "url": "https://github.com/kaziabirdev"
+        },
+        "hasPart": [
+          {
+            "@type": "Clip",
+            "name": "Intro",
+            "startOffset": 0,
+            "endOffset": 36,
+            "url": "https://www.youtube.com/watch?v=cEQUN6Yk2hw&t=0s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Unified AI Workspace",
+            "startOffset": 36,
+            "endOffset": 44,
+            "url": "https://www.youtube.com/watch?v=cEQUN6Yk2hw&t=36s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Offline Gemma 4 & Cloud APIs",
+            "startOffset": 44,
+            "endOffset": 83,
+            "url": "https://www.youtube.com/watch?v=cEQUN6Yk2hw&t=44s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Built-in Python Sandbox",
+            "startOffset": 83,
+            "endOffset": 121,
+            "url": "https://www.youtube.com/watch?v=cEQUN6Yk2hw&t=83s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Free Download",
+            "startOffset": 121,
+            "endOffset": 130,
+            "url": "https://www.youtube.com/watch?v=cEQUN6Yk2hw&t=121s"
+          }
         ]
       }
     ]
@@ -197,6 +251,13 @@
       cursor: pointer;
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
     img, video, svg {
       display: block;
       max-width: 100%;
@@ -213,15 +274,47 @@
       padding-inline: 24px;
     }
 
-    /* Subtle top atmospheric vignette */
+    /* Subtle top atmospheric vignette + studio micro-dot matrix */
     .page-ambient {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: -1;
       background:
-        radial-gradient(65% 42% at 50% -6%, rgba(16, 185, 129, 0.13) 0%, rgba(16, 185, 129, 0.03) 45%, transparent 72%);
+        radial-gradient(65% 42% at 50% -6%, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.035) 45%, transparent 72%),
+        radial-gradient(38% 28% at 86% 18%, rgba(6, 182, 212, 0.055) 0%, transparent 65%);
     }
+
+    .page-ambient::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(72% 48% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(72% 48% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+      opacity: 0.55;
+    }
+
+    /* GPU-Accelerated Scroll Reveal (Progressive Enhancement) */
+    html.js-reveal .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      will-change: opacity, transform;
+    }
+
+    html.js-reveal .reveal.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: auto;
+    }
+
+    html.js-reveal .reveal-delay-1.is-revealed { transition-delay: 70ms; }
+    html.js-reveal .reveal-delay-2.is-revealed { transition-delay: 140ms; }
+    html.js-reveal .reveal-delay-3.is-revealed { transition-delay: 210ms; }
 
     /* ==========================================================================
        1. STICKY MINIMAL NAVBAR
@@ -530,6 +623,14 @@
       justify-content: center;
     }
 
+    .hero-cta-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .btn-white-pill {
       display: inline-flex;
       align-items: center;
@@ -552,14 +653,91 @@
 
     .btn-white-pill:hover {
       background: #F4F4F5;
-      transform: translateY(-2px);
+      transform: translate3d(0, -2px, 0);
       box-shadow:
         0 18px 42px -10px rgba(16, 185, 129, 0.35),
         0 0 0 1px rgba(16, 185, 129, 0.45);
     }
 
     .btn-white-pill:active {
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .btn-demo-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 54px;
+      padding: 0 22px 0 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FAFAFA;
+      font-size: 0.96rem;
+      font-weight: 620;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.08) inset,
+        0 12px 30px -14px rgba(0, 0, 0, 0.72);
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .btn-demo-pill:hover {
+      background: rgba(16, 185, 129, 0.11);
+      border-color: var(--accent-border);
+      transform: translate3d(0, -2px, 0);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.12) inset,
+        0 16px 36px -12px rgba(16, 185, 129, 0.32);
+    }
+
+    .btn-demo-pill:active {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .btn-demo-play-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: var(--accent-bright);
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .btn-demo-play-dot svg {
+      margin-left: 2px;
+    }
+
+    .btn-demo-pill:hover .btn-demo-play-dot {
+      background: var(--accent);
+      color: #03150E;
+      transform: scale(1.06);
+      box-shadow: 0 0 18px -2px rgba(16, 185, 129, 0.7);
+    }
+
+    .btn-demo-duration {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .btn-demo-pill:hover .btn-demo-duration {
+      color: var(--accent-bright);
     }
 
     .hand-note {
@@ -767,6 +945,406 @@
     }
 
     /* ==========================================================================
+       2B. CINEMATIC ZERO-LAG YOUTUBE DEMO SHOWCASE (#watch-demo)
+       ========================================================================== */
+    .demo-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .demo-stage-outer {
+      position: relative;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .demo-stage-glow {
+      position: absolute;
+      inset: -34px -28px 18px;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(54% 58% at 24% 38%, rgba(16, 185, 129, 0.22) 0%, transparent 72%),
+        radial-gradient(48% 54% at 78% 42%, rgba(6, 182, 212, 0.15) 0%, transparent 70%),
+        radial-gradient(62% 44% at 50% 96%, rgba(16, 185, 129, 0.12) 0%, transparent 74%);
+      filter: blur(36px);
+      transform: translateZ(0);
+    }
+
+    .demo-player-shell {
+      position: relative;
+      z-index: 1;
+      border-radius: 26px;
+      padding: 10px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(16, 185, 129, 0.16) 48%, rgba(255, 255, 255, 0.05) 100%);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.16) inset,
+        0 38px 96px -26px rgba(0, 0, 0, 0.92),
+        0 0 64px -26px rgba(16, 185, 129, 0.34);
+    }
+
+    .demo-player-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #06070B;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .demo-facade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #06070B;
+      text-align: left;
+    }
+
+    .demo-thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.005);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      will-change: transform;
+    }
+
+    .demo-facade:hover .demo-thumb,
+    .demo-facade:focus-visible .demo-thumb {
+      transform: scale(1.032);
+    }
+
+    .demo-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(9, 9, 11, 0.18) 0%, rgba(9, 9, 11, 0.54) 100%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.38) 0%, rgba(9, 9, 11, 0.06) 36%, rgba(9, 9, 11, 0.68) 100%);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .demo-facade:hover .demo-scrim {
+      opacity: 0.88;
+    }
+
+    .demo-facade-top {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .demo-facade-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F4F4F5;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .demo-facade-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .demo-play-wrap {
+      position: relative;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .demo-play-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 72%);
+      animation: demoPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes demoPulse {
+      0% { transform: scale(0.92); opacity: 0.72; }
+      70% { transform: scale(1.24); opacity: 0; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+
+    .demo-play-btn {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 20, 0.56);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.32) inset,
+        0 18px 46px -8px rgba(0, 0, 0, 0.75),
+        0 0 36px -6px rgba(16, 185, 129, 0.55);
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        color 0.24s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .demo-play-btn svg {
+      margin-left: 4px;
+    }
+
+    .demo-facade:hover .demo-play-btn,
+    .demo-facade:focus-visible .demo-play-btn {
+      transform: scale(1.09);
+      background: rgba(16, 185, 129, 0.94);
+      border-color: #A7F3D0;
+      color: #03150E;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.5) inset,
+        0 22px 52px -8px rgba(16, 185, 129, 0.65);
+    }
+
+    .demo-facade-bottom {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .demo-facade-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .demo-facade-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6EE7B7;
+    }
+
+    .demo-facade-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .demo-facade-duration {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #FAFAFA;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+
+    .demo-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000000;
+    }
+
+    /* Interactive Chapter Pills Bar */
+    .demo-chapters-wrap {
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(20, 20, 24, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+    }
+
+    .demo-chapters-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 13px;
+    }
+
+    .demo-chapters-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .demo-chapters-status {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .demo-chapters-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .demo-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px 8px 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #E4E4E7;
+      font-size: 0.81rem;
+      font-weight: 600;
+      letter-spacing: -0.012em;
+      white-space: nowrap;
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .demo-chapter-pill:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #FFFFFF;
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .demo-chapter-pill.is-active {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px -12px rgba(16, 185, 129, 0.55);
+    }
+
+    .demo-chapter-time {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-bright);
+      border: 1px solid rgba(16, 185, 129, 0.26);
+      line-height: 1.4;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .demo-chapter-pill.is-active .demo-chapter-time {
+      background: var(--accent);
+      color: #03150E;
+      border-color: var(--accent);
+    }
+
+    .demo-meta-bar {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-inline: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .demo-meta-privacy {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .demo-yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      transition: color 0.18s ease;
+    }
+
+    .demo-yt-link:hover {
+      color: var(--accent-bright);
+    }
+
+    /* ==========================================================================
        SHARED SECTION HEADERS
        ========================================================================== */
     .section {
@@ -830,7 +1408,12 @@
       padding: 36px 32px;
       position: relative;
       overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+      transition:
+        border-color 0.25s ease,
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        box-shadow 0.26s ease;
     }
 
     .trust-card::before {
@@ -838,7 +1421,7 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.42), transparent);
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.52), transparent);
       opacity: 0;
       transition: opacity 0.25s ease;
     }
@@ -846,7 +1429,11 @@
     .trust-card:hover {
       border-color: var(--accent-border);
       background: var(--card-hover);
-      transform: translateY(-3px);
+      transform: translate3d(0, -4px, 0);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.07) inset,
+        0 22px 46px -22px rgba(0, 0, 0, 0.72),
+        0 0 36px -18px rgba(16, 185, 129, 0.26);
     }
 
     .trust-card:hover::before {
@@ -888,13 +1475,36 @@
       padding: 30px 28px;
       position: relative;
       overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+      transition:
+        border-color 0.25s ease,
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        box-shadow 0.26s ease;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.5), transparent);
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
 
     .bento-card:hover {
       border-color: var(--accent-border);
       background: var(--card-hover);
-      transform: translateY(-3px);
+      transform: translate3d(0, -4px, 0);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.07) inset,
+        0 22px 48px -22px rgba(0, 0, 0, 0.72),
+        0 0 36px -18px rgba(16, 185, 129, 0.26);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
     }
 
     .squircle-icon {
@@ -909,6 +1519,14 @@
       justify-content: center;
       color: var(--accent-bright);
       margin-bottom: 22px;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    }
+
+    .bento-card:hover .squircle-icon,
+    .product-card:hover .squircle-icon {
+      transform: scale(1.06);
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 30px -4px rgba(16, 185, 129, 0.65);
     }
 
     .bento-title {
@@ -1025,6 +1643,13 @@
       font-size: 0.82rem;
       font-weight: 500;
       color: #E4E4E7;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tool-preview-chip:hover {
+      border-color: rgba(16, 185, 129, 0.38);
+      background: rgba(16, 185, 129, 0.09);
+      transform: translate3d(0, -1px, 0);
     }
 
     .tool-preview-chip code {
@@ -1488,11 +2113,31 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+      transition:
+        border-color 0.26s ease,
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s ease;
+    }
+
+    .compare-card:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: var(--border-strong);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.08) inset,
+        0 24px 52px -24px rgba(0, 0, 0, 0.72);
     }
 
     .compare-card.is-local {
       border-color: rgba(16, 185, 129, 0.28);
       background: linear-gradient(175deg, rgba(16, 185, 129, 0.08) 0%, var(--card) 42%);
+    }
+
+    .compare-card.is-local:hover {
+      border-color: rgba(16, 185, 129, 0.48);
+      box-shadow:
+        0 1px 0 rgba(52, 211, 153, 0.14) inset,
+        0 24px 54px -24px rgba(16, 185, 129, 0.28);
     }
 
     .compare-kicker {
@@ -2200,6 +2845,31 @@
     /* ==========================================================================
        RESPONSIVE BREAKPOINTS (Tablet & Mobile 390px)
        ========================================================================== */
+    @media (max-width: 1040px) {
+      .hero-cta-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hand-note {
+        position: static;
+        transform: none;
+        margin-top: 2px;
+        justify-content: center;
+      }
+
+      .hand-note-arrow {
+        width: 34px;
+        height: 18px;
+        transform: rotate(62deg) translateY(-2px);
+      }
+
+      .hand-note-text {
+        font-size: 1.18rem;
+        transform: none;
+      }
+    }
+
     @media (max-width: 960px) {
       .trust-grid,
       .bento-grid {
@@ -2311,10 +2981,106 @@
         width: 100%;
       }
 
-      .btn-white-pill {
+      .hero-cta-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .btn-white-pill,
+      .btn-demo-pill {
+        width: 100%;
+        max-width: 310px;
+        height: 50px;
         white-space: nowrap;
-        padding: 0 24px;
         font-size: 0.94rem;
+      }
+
+      .btn-white-pill {
+        padding: 0 24px;
+      }
+
+      .btn-demo-pill {
+        padding: 0 20px 0 12px;
+      }
+
+      .demo-stage-glow {
+        inset: -18px -12px 10px;
+        filter: blur(26px);
+      }
+
+      .demo-player-shell {
+        padding: 7px;
+        border-radius: 19px;
+      }
+
+      .demo-player-frame {
+        border-radius: 13px;
+      }
+
+      .demo-facade-top {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+      }
+
+      .demo-facade-badge {
+        font-size: 0.68rem;
+        padding: 4px 10px;
+      }
+
+      .demo-play-btn {
+        width: 64px;
+        height: 64px;
+      }
+
+      .demo-play-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .demo-facade-bottom {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+      }
+
+      .demo-facade-kicker {
+        display: none;
+      }
+
+      .demo-facade-title {
+        font-size: 0.8rem;
+      }
+
+      .demo-facade-duration {
+        font-size: 0.72rem;
+        padding: 4px 9px;
+      }
+
+      .demo-chapters-wrap {
+        padding: 14px;
+        border-radius: 16px;
+        margin-top: 14px;
+      }
+
+      .demo-chapters-list {
+        gap: 7px;
+      }
+
+      .demo-chapter-pill {
+        font-size: 0.78rem;
+        padding: 7px 11px 7px 8px;
+        gap: 7px;
+      }
+
+      .demo-chapter-time {
+        font-size: 0.69rem;
+        padding: 2px 7px;
+      }
+
+      .demo-meta-bar {
+        font-size: 0.74rem;
       }
 
       .hand-note {
@@ -2484,6 +3250,10 @@
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
       }
+      html.js-reveal .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     /* ==========================================================================
@@ -2548,6 +3318,11 @@
       background:
         radial-gradient(66% 42% at 50% -6%, rgba(16, 185, 129, 0.12) 0%, rgba(59, 91, 255, 0.06) 46%, transparent 74%),
         radial-gradient(48% 34% at 88% 12%, rgba(59, 91, 255, 0.05) 0%, transparent 65%);
+    }
+
+    html[data-theme="light"] .page-ambient::after {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.075) 1px, transparent 1px);
+      opacity: 0.65;
     }
 
     html[data-theme="light"] .navbar {
@@ -2656,6 +3431,110 @@
         0 0 0 1px rgba(16, 185, 129, 0.45);
     }
 
+    html[data-theme="light"] .btn-demo-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0F172A;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 10px 26px -12px rgba(15, 23, 42, 0.16);
+    }
+
+    html[data-theme="light"] .btn-demo-pill:hover {
+      background: #FFFFFF;
+      border-color: rgba(16, 185, 129, 0.48);
+      box-shadow:
+        0 14px 32px -12px rgba(16, 185, 129, 0.26),
+        0 0 0 1px rgba(16, 185, 129, 0.18);
+    }
+
+    html[data-theme="light"] .btn-demo-play-dot {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.34);
+      color: #059669;
+    }
+
+    html[data-theme="light"] .btn-demo-pill:hover .btn-demo-play-dot {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    html[data-theme="light"] .btn-demo-duration {
+      color: #64748B;
+    }
+
+    html[data-theme="light"] .btn-demo-pill:hover .btn-demo-duration {
+      color: #059669;
+    }
+
+    html[data-theme="light"] .demo-stage-glow {
+      background:
+        radial-gradient(54% 58% at 24% 38%, rgba(16, 185, 129, 0.18) 0%, transparent 72%),
+        radial-gradient(48% 54% at 78% 42%, rgba(59, 130, 246, 0.12) 0%, transparent 70%),
+        radial-gradient(62% 44% at 50% 96%, rgba(16, 185, 129, 0.12) 0%, transparent 74%);
+    }
+
+    html[data-theme="light"] .demo-player-shell {
+      background: linear-gradient(155deg, #FFFFFF 0%, rgba(16, 185, 129, 0.14) 50%, #F1F5F9 100%);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.95) inset,
+        0 34px 86px -26px rgba(15, 23, 42, 0.22),
+        0 14px 48px -20px rgba(16, 185, 129, 0.22);
+    }
+
+    html[data-theme="light"] .demo-player-frame {
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+
+    html[data-theme="light"] .demo-chapters-wrap {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.09);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.95) inset,
+        0 12px 32px -18px rgba(15, 23, 42, 0.12);
+    }
+
+    html[data-theme="light"] .demo-chapter-pill {
+      background: #F8FAFC;
+      border-color: rgba(15, 23, 42, 0.1);
+      color: #1E293B;
+    }
+
+    html[data-theme="light"] .demo-chapter-pill:hover {
+      background: #FFFFFF;
+      border-color: rgba(16, 185, 129, 0.42);
+      color: #0F172A;
+      box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    html[data-theme="light"] .demo-chapter-pill.is-active {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.46);
+      color: #064E3B;
+      box-shadow: 0 8px 20px -12px rgba(16, 185, 129, 0.34);
+    }
+
+    html[data-theme="light"] .demo-chapter-time {
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    html[data-theme="light"] .demo-chapter-pill.is-active .demo-chapter-time {
+      background: #059669;
+      color: #FFFFFF;
+      border-color: #059669;
+    }
+
+    html[data-theme="light"] .demo-yt-link {
+      color: #334155;
+    }
+
+    html[data-theme="light"] .demo-yt-link:hover {
+      color: #059669;
+    }
+
     html[data-theme="light"] .hand-note {
       color: #475569;
     }
@@ -2722,12 +3601,14 @@
 
     html[data-theme="light"] .trust-card {
       background: #F8FAFC;
+      border-color: rgba(15, 23, 42, 0.09);
       box-shadow: 0 4px 20px -10px rgba(15, 23, 42, 0.06);
     }
 
     html[data-theme="light"] .trust-card:hover {
       background: #FFFFFF;
-      box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.1);
+      border-color: var(--accent-border);
+      box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(16, 185, 129, 0.12);
     }
 
     html[data-theme="light"] .trust-figure {
@@ -2739,12 +3620,14 @@
 
     html[data-theme="light"] .bento-card {
       background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.09);
       box-shadow: 0 4px 20px -10px rgba(15, 23, 42, 0.06);
     }
 
     html[data-theme="light"] .bento-card:hover {
       background: #FFFFFF;
-      box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.1);
+      border-color: var(--accent-border);
+      box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(16, 185, 129, 0.12);
     }
 
     html[data-theme="light"] .tools-strip {
@@ -3154,18 +4037,31 @@
           Run local GGUF models like Gemma 4, connect 6+ Cloud APIs, and execute Python locally — entirely on your machine.
         </p>
 
-        <!-- Auto-OS Primary Download CTA + Hand-drawn Curved Arrow -->
+        <!-- Auto-OS Primary Download CTA + Watch Demo Secondary CTA + Hand-drawn Curved Arrow -->
         <div class="hero-cta-wrap">
           <div class="hero-cta-row">
-            <a id="heroDownloadBtn"
-               href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/download/v1.0.4/Mika-AI-Windows-Setup.exe"
-               class="btn-white-pill"
-               rel="noopener">
-              <span id="heroDownloadIcon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              </span>
-              <span id="heroDownloadLabel">Download for Windows</span>
-            </a>
+            <div class="hero-cta-actions">
+              <a id="heroDownloadBtn"
+                 href="https://github.com/kaziabirdev/Mika-AI-OpenSource/releases/download/v1.0.4/Mika-AI-Windows-Setup.exe"
+                 class="btn-white-pill"
+                 rel="noopener">
+                <span id="heroDownloadIcon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </span>
+                <span id="heroDownloadLabel">Download for Windows</span>
+              </a>
+
+              <a id="heroWatchDemoBtn"
+                 href="#watch-demo"
+                 class="btn-demo-pill"
+                 aria-label="Watch Demo (2:10) — scroll to launch video and play">
+                <span class="btn-demo-play-dot" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </span>
+                <span>Watch Demo</span>
+                <span class="btn-demo-duration">(2:10)</span>
+              </a>
+            </div>
 
             <div class="hand-note" aria-hidden="true">
               <svg class="hand-note-arrow" width="56" height="28" viewBox="0 0 64 28" fill="none">
@@ -3233,27 +4129,135 @@
     </header>
 
     <!-- ====================================================================
+         2B. CINEMATIC ZERO-LAG YOUTUBE LAUNCH SHOWCASE (#watch-demo)
+         ==================================================================== -->
+    <section id="watch-demo" class="section section-alt demo-section" aria-labelledby="watch-demo-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">
+            <span class="demo-eyebrow-dot" aria-hidden="true"></span>
+            <span>Official Launch Film &middot; 2:10</span>
+          </p>
+          <h2 id="watch-demo-heading" class="section-title">See Mika AI in action.</h2>
+          <p class="section-sub">
+            Watch the full 2-minute studio walkthrough — from the unified offline workspace and local Gemma 4 GGUF inference to live Python Sandbox charts.
+          </p>
+        </div>
+
+        <div class="demo-stage-outer reveal reveal-delay-1">
+          <div class="demo-stage-glow" aria-hidden="true"></div>
+
+          <div class="demo-player-shell">
+            <div id="demoPlayerFrame" class="demo-player-frame">
+              <button id="demoFacadeBtn"
+                      type="button"
+                      class="demo-facade"
+                      aria-label="Play Mika AI official launch video (2:10)">
+                <img id="demoThumbImg"
+                     class="demo-thumb"
+                     src="https://i.ytimg.com/vi/cEQUN6Yk2hw/maxresdefault.jpg"
+                     alt="Mika AI — Free Open-Source Offline AI Desktop Assistant official launch video thumbnail"
+                     loading="lazy"
+                     decoding="async">
+                <span class="demo-scrim" aria-hidden="true"></span>
+
+                <span class="demo-facade-top" aria-hidden="true">
+                  <span class="demo-facade-badge">
+                    <span class="demo-facade-badge-dot"></span>
+                    <span>HD Launch Film &middot; Zero-Lag Embed</span>
+                  </span>
+                </span>
+
+                <span class="demo-play-wrap" aria-hidden="true">
+                  <span class="demo-play-ring"></span>
+                  <span class="demo-play-btn">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="6 4 20 12 6 20 6 4"/>
+                    </svg>
+                  </span>
+                </span>
+
+                <span class="demo-facade-bottom" aria-hidden="true">
+                  <span class="demo-facade-caption">
+                    <span class="demo-facade-kicker">Mika AI Open Source &middot; v1.0.4</span>
+                    <span class="demo-facade-title">Local GGUF + Cloud APIs + Python Sandbox</span>
+                  </span>
+                  <span class="demo-facade-duration">2:10</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Chapter Jump Pills -->
+          <div class="demo-chapters-wrap" aria-label="Video chapters">
+            <div class="demo-chapters-head">
+              <span class="demo-chapters-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>Jump to Chapter</span>
+              </span>
+              <span id="demoChapterStatus" class="demo-chapters-status" aria-live="polite">Click Play or any timestamp to stream</span>
+            </div>
+
+            <div class="demo-chapters-list" role="group" aria-label="Jump to video chapter">
+              <button type="button" class="demo-chapter-pill is-active" data-start="0" data-chapter="Intro" aria-pressed="false">
+                <span class="demo-chapter-time">0:00</span>
+                <span>Intro</span>
+              </button>
+              <button type="button" class="demo-chapter-pill" data-start="36" data-chapter="Unified AI Workspace" aria-pressed="false">
+                <span class="demo-chapter-time">0:36</span>
+                <span>Unified AI Workspace</span>
+              </button>
+              <button type="button" class="demo-chapter-pill" data-start="44" data-chapter="Offline Gemma 4 & Cloud APIs" aria-pressed="false">
+                <span class="demo-chapter-time">0:44</span>
+                <span>Offline Gemma 4 &amp; Cloud APIs</span>
+              </button>
+              <button type="button" class="demo-chapter-pill" data-start="83" data-chapter="Built-in Python Sandbox" aria-pressed="false">
+                <span class="demo-chapter-time">1:23</span>
+                <span>Built-in Python Sandbox</span>
+              </button>
+              <button type="button" class="demo-chapter-pill" data-start="121" data-chapter="Free Download" aria-pressed="false">
+                <span class="demo-chapter-time">2:01</span>
+                <span>Free Download</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-meta-bar">
+            <span class="demo-meta-privacy">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+              <span>Privacy-first facade &middot; YouTube loads only when you press play</span>
+            </span>
+            <a href="https://www.youtube.com/watch?v=cEQUN6Yk2hw" target="_blank" rel="noopener noreferrer" class="demo-yt-link">
+              <span>Watch on YouTube</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          3. 3-CARD TRUST / HIGHLIGHT ROW
          ==================================================================== -->
     <section class="section" aria-labelledby="trust-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <p class="eyebrow">Built Different</p>
           <h2 id="trust-heading" class="section-title">Everything an AI workspace needs. None of the catches.</h2>
         </div>
 
         <div class="trust-grid">
-          <article class="trust-card">
+          <article class="trust-card reveal">
             <div class="trust-figure">100% Local</div>
             <p class="trust-desc">Chats, memory, keys &amp; GGUF models stay on your disk</p>
           </article>
 
-          <article class="trust-card">
+          <article class="trust-card reveal reveal-delay-1">
             <div class="trust-figure">0 Setup</div>
             <p class="trust-desc">Native installers — no Python, Node, or Docker required</p>
           </article>
 
-          <article class="trust-card">
+          <article class="trust-card reveal reveal-delay-2">
             <div class="trust-figure">MIT</div>
             <p class="trust-desc">Free &amp; open-source forever for Windows, Linux &amp; macOS</p>
           </article>
@@ -3266,7 +4270,7 @@
          ==================================================================== -->
     <section id="features" class="section section-alt" aria-labelledby="features-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <p class="eyebrow">Core Capabilities</p>
           <h2 id="features-heading" class="section-title">Built for the work you do every day.</h2>
           <p class="section-sub">
@@ -3275,7 +4279,7 @@
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card">
+          <article class="bento-card reveal">
             <div class="squircle-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
             </div>
@@ -3285,7 +4289,7 @@
             </p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card reveal reveal-delay-1">
             <div class="squircle-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             </div>
@@ -3295,7 +4299,7 @@
             </p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card reveal reveal-delay-2">
             <div class="squircle-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             </div>
@@ -3305,7 +4309,7 @@
             </p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card reveal">
             <div class="squircle-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
@@ -3315,7 +4319,7 @@
             </p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card reveal reveal-delay-1">
             <div class="squircle-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
             </div>
@@ -3325,7 +4329,7 @@
             </p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card reveal reveal-delay-2">
             <div class="squircle-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
@@ -3336,7 +4340,7 @@
           </article>
         </div>
 
-        <div class="tools-strip" aria-labelledby="tools-strip-heading">
+        <div class="tools-strip reveal" aria-labelledby="tools-strip-heading">
           <div class="tools-strip-head">
             <div class="tools-strip-copy">
               <div class="tools-strip-badges">
@@ -3377,7 +4381,7 @@
          ==================================================================== -->
     <section id="tour" class="tour-section" aria-labelledby="tour-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <p class="eyebrow">Workspace Tour</p>
           <h2 id="tour-heading" class="section-title">A tour of the workspace.</h2>
           <p class="section-sub">
@@ -3478,7 +4482,7 @@
          ==================================================================== -->
     <section class="section section-alt" aria-labelledby="compare-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <p class="eyebrow">Hybrid Engine</p>
           <h2 id="compare-heading" class="section-title">Two ways in, the same workspace.</h2>
           <p class="section-sub">
@@ -3488,7 +4492,7 @@
 
         <div class="compare-grid">
           <!-- Left Card: Local GGUF Mode -->
-          <article class="compare-card is-local">
+          <article class="compare-card is-local reveal">
             <span class="compare-kicker">For Privacy &amp; Offline Work</span>
             <h3 class="compare-title">Local GGUF Mode</h3>
             <p class="compare-lead">
@@ -3515,7 +4519,7 @@
           </article>
 
           <!-- Right Card: Cloud API Mode (BYOK) -->
-          <article class="compare-card is-cloud">
+          <article class="compare-card is-cloud reveal reveal-delay-1">
             <span class="compare-kicker">For Maximum Frontier Power</span>
             <h3 class="compare-title">Cloud API Mode (BYOK)</h3>
             <p class="compare-lead">
@@ -3549,7 +4553,7 @@
          ==================================================================== -->
     <section id="download" class="section" aria-labelledby="download-heading">
       <div class="container">
-        <div class="os-accent-shell">
+        <div class="os-accent-shell reveal">
           <div class="os-card-inner">
             <div class="os-header">
               <div>
@@ -3636,7 +4640,7 @@
          ==================================================================== -->
     <section id="faq" class="section section-alt" aria-labelledby="faq-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <p class="eyebrow">FAQ</p>
           <h2 id="faq-heading" class="section-title">Frequently asked questions.</h2>
         </div>
@@ -3730,7 +4734,7 @@
          ==================================================================== -->
     <section class="final-cta-section" aria-labelledby="final-cta-heading">
       <div class="container">
-        <div class="final-cta-banner">
+        <div class="final-cta-banner reveal">
           <div class="final-cta-inner">
             <h2 id="final-cta-heading" class="final-cta-title">Own your AI workspace.</h2>
             <p class="final-cta-sub">
@@ -3757,7 +4761,7 @@
          ==================================================================== -->
     <section id="products" class="products-section" aria-labelledby="products-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <p class="eyebrow">More Products &middot; Ecosystem</p>
           <h2 id="products-heading" class="section-title">More private, local-first tools.</h2>
           <p class="section-sub">
@@ -3766,7 +4770,7 @@
         </div>
 
         <div class="products-grid">
-          <article class="product-card">
+          <article class="product-card reveal">
             <div class="product-card-top">
               <div class="squircle-icon" aria-hidden="true">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -3784,7 +4788,7 @@
             </a>
           </article>
 
-          <article class="product-card">
+          <article class="product-card reveal reveal-delay-1">
             <div class="product-card-top">
               <div class="squircle-icon" aria-hidden="true">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
@@ -3802,7 +4806,7 @@
             </a>
           </article>
 
-          <article class="product-card">
+          <article class="product-card reveal reveal-delay-2">
             <div class="product-card-top">
               <div class="squircle-icon" aria-hidden="true">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
@@ -4470,6 +5474,133 @@
 
       // Sync initial media to persisted theme on load
       applyTheme(currentTheme, false);
+
+      /* --------------------------------------------------------------------
+         8. Privacy-First Lite YouTube Facade + Interactive Chapter Jump
+         -------------------------------------------------------------------- */
+      var YT_VIDEO_ID = 'cEQUN6Yk2hw';
+      var YT_BASE_EMBED = 'https://www.youtube-nocookie.com/embed/' + YT_VIDEO_ID + '?autoplay=1&rel=0&modestbranding=1';
+      var demoSection = document.getElementById('watch-demo');
+      var demoPlayerFrame = document.getElementById('demoPlayerFrame');
+      var demoFacadeBtn = document.getElementById('demoFacadeBtn');
+      var demoThumbImg = document.getElementById('demoThumbImg');
+      var demoChapterBtns = document.querySelectorAll('.demo-chapter-pill');
+      var demoChapterStatus = document.getElementById('demoChapterStatus');
+      var heroWatchDemoBtn = document.getElementById('heroWatchDemoBtn');
+
+      if (demoThumbImg) {
+        var applyThumbFallback = function () {
+          if (demoThumbImg.dataset.fallbackApplied) return;
+          demoThumbImg.dataset.fallbackApplied = '1';
+          demoThumbImg.src = 'https://i.ytimg.com/vi/' + YT_VIDEO_ID + '/hqdefault.jpg';
+        };
+        demoThumbImg.addEventListener('error', applyThumbFallback);
+        demoThumbImg.addEventListener('load', function () {
+          if (demoThumbImg.naturalWidth && demoThumbImg.naturalWidth <= 120) {
+            applyThumbFallback();
+          }
+        });
+        if (demoThumbImg.complete && demoThumbImg.naturalWidth <= 120) {
+          applyThumbFallback();
+        }
+      }
+
+      function setActiveChapterUI(startSec) {
+        var activeName = 'Intro';
+        var activeTime = '0:00';
+        demoChapterBtns.forEach(function (btn) {
+          var isMatch = Number(btn.getAttribute('data-start')) === startSec;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', String(isMatch));
+          if (isMatch) {
+            activeName = btn.getAttribute('data-chapter') || activeName;
+            var timeEl = btn.querySelector('.demo-chapter-time');
+            if (timeEl) activeTime = timeEl.textContent || activeTime;
+          }
+        });
+        if (demoChapterStatus) {
+          demoChapterStatus.textContent = 'Playing from ' + activeTime + ' — ' + activeName;
+        }
+      }
+
+      function mountYoutubeDemo(startSeconds, includeStartParam) {
+        if (!demoPlayerFrame) return;
+        var sec = Math.max(0, parseInt(startSeconds, 10) || 0);
+        var embedSrc = (includeStartParam || sec > 0)
+          ? YT_BASE_EMBED + '&start=' + sec
+          : YT_BASE_EMBED;
+
+        if (video && !video.paused && !video.muted) {
+          video.pause();
+        }
+
+        var iframe = document.createElement('iframe');
+        iframe.id = 'demoYoutubeIframe';
+        iframe.className = 'demo-iframe';
+        iframe.src = embedSrc;
+        iframe.title = 'Mika AI — Free Open-Source Offline AI Desktop Assistant (Local GGUF + Python Sandbox)';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.setAttribute('allowfullscreen', '');
+
+        demoPlayerFrame.innerHTML = '';
+        demoPlayerFrame.appendChild(iframe);
+        setActiveChapterUI(sec);
+      }
+
+      if (demoFacadeBtn) {
+        demoFacadeBtn.addEventListener('click', function () {
+          mountYoutubeDemo(0, false);
+        });
+      }
+
+      demoChapterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var startSec = parseInt(btn.getAttribute('data-start'), 10) || 0;
+          mountYoutubeDemo(startSec, true);
+        });
+      });
+
+      if (heroWatchDemoBtn) {
+        heroWatchDemoBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (demoSection && demoSection.scrollIntoView) {
+            demoSection.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+          }
+          mountYoutubeDemo(0, false);
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         9. GPU-Accelerated Scroll Reveal (respects prefers-reduced-motion)
+         -------------------------------------------------------------------- */
+      var revealEls = document.querySelectorAll('.reveal');
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window && revealEls.length) {
+        document.documentElement.classList.add('js-reveal');
+        var revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.08,
+          rootMargin: '0px 0px -36px 0px'
+        });
+
+        revealEls.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.96) {
+            el.classList.add('is-revealed');
+          } else {
+            revealObserver.observe(el);
+          }
+        });
+      }
     })();
   </script>
 </body>
