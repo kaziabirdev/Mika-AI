@@ -3931,6 +3931,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="ui-polish.css">
 </head>
 <body>
   <div class="page-ambient" aria-hidden="true"></div>
@@ -3956,21 +3957,19 @@
       </div>
 
       <div class="nav-right">
-        <button id="themeToggleBtn" type="button" class="nav-icon-btn theme-toggle-btn" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
-          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path>
-            <path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path>
-            <path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path>
-            <path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path>
-            <path d="m19.07 4.93-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
+        <button id="themeToggleBtn" type="button" class="nav-icon-btn theme-toggle-btn theme-pill-toggle" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
+          <span class="theme-pill-track" aria-hidden="true">
+            <span class="theme-track-glyph theme-track-glyph--moon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            </span>
+            <span class="theme-track-glyph theme-track-glyph--sun">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+            </span>
+            <span class="theme-pill-thumb">
+              <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+              <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+            </span>
+          </span>
         </button>
 
         <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener" class="nav-icon-btn nav-github-btn" aria-label="Mika AI on GitHub" title="GitHub Repository">
@@ -4248,7 +4247,7 @@
 
         <div class="trust-grid">
           <article class="trust-card reveal">
-            <div class="trust-figure">100% Local</div>
+            <div class="trust-figure"><span class="count-num" data-count-to="100" data-count-suffix="%">100%</span> Local</div>
             <p class="trust-desc">Chats, memory, keys &amp; GGUF models stay on your disk</p>
           </article>
 
@@ -4344,8 +4343,9 @@
           <div class="tools-strip-head">
             <div class="tools-strip-copy">
               <div class="tools-strip-badges">
-                <span class="tools-stat-pill">18 Built-in Tools</span>
-                <span class="tools-stat-pill">17 Interactive Studios</span>
+                <span class="tools-stat-pill"><span class="count-num" data-count-to="18">18</span> Built-in Tools</span>
+                <span class="tools-stat-pill"><span class="count-num" data-count-to="17">17</span> Interactive Studios</span>
+                <span class="tools-stat-pill"><span class="count-num" data-count-to="7">7</span> Cloud Providers</span>
                 <span class="tools-stat-pill">MCP Plugin Hub</span>
               </div>
               <h3 id="tools-strip-heading" class="tools-strip-title">Built-in Tools &amp; Extensible Plugin Architecture</h3>
@@ -5603,5 +5603,6 @@
       }
     })();
   </script>
+  <script src="ui-polish.js" defer></script>
 </body>
 </html>

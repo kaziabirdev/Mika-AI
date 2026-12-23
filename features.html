@@ -101,6 +101,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site-subpage.css">
+  <link rel="stylesheet" href="ui-polish.css">
 </head>
 <body>
   <div class="page-ambient" aria-hidden="true"></div>
@@ -121,9 +122,19 @@
         </div>
       </div>
       <div class="nav-right">
-        <button id="themeToggleBtn" type="button" class="nav-icon-btn theme-toggle-btn" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
-          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <button id="themeToggleBtn" type="button" class="nav-icon-btn theme-toggle-btn theme-pill-toggle" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
+          <span class="theme-pill-track" aria-hidden="true">
+            <span class="theme-track-glyph theme-track-glyph--moon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </span>
+            <span class="theme-track-glyph theme-track-glyph--sun">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </span>
+            <span class="theme-pill-thumb">
+              <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </span>
+          </span>
         </button>
         <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener" class="nav-icon-btn nav-github-btn" aria-label="Mika AI on GitHub" title="GitHub Repository">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
@@ -173,26 +184,26 @@
         </p>
 
         <div class="stat-strip" aria-label="Key capability metrics">
-          <div class="stat-box">
-            <span class="stat-value">18</span>
+          <div class="stat-box reveal">
+            <span class="stat-value"><span class="count-num" data-count-to="18">18</span></span>
             <span class="stat-label">Built-in Autonomous Router Tools</span>
           </div>
-          <div class="stat-box">
-            <span class="stat-value">17</span>
+          <div class="stat-box reveal reveal-delay-1">
+            <span class="stat-value"><span class="count-num" data-count-to="17">17</span></span>
             <span class="stat-label">Dedicated Studios &middot; 24 <code class="inline">@</code> Commands</span>
           </div>
-          <div class="stat-box">
-            <span class="stat-value">7 + Local</span>
+          <div class="stat-box reveal reveal-delay-2">
+            <span class="stat-value"><span class="count-num" data-count-to="7">7</span> + Local</span>
             <span class="stat-label">BYOK Cloud APIs &amp; Offline GGUF</span>
           </div>
-          <div class="stat-box">
-            <span class="stat-value">MCP</span>
-            <span class="stat-label">Local <code class="inline">stdio</code> &amp; Remote <code class="inline">HTTP/SSE</code></span>
+          <div class="stat-box reveal reveal-delay-3">
+            <span class="stat-value"><span class="count-num" data-count-to="100" data-count-suffix="%">100%</span> Offline</span>
+            <span class="stat-label">Local <code class="inline">stdio</code> &amp; Remote <code class="inline">MCP</code> Ready</span>
           </div>
         </div>
 
         <nav class="jump-pills" aria-label="Feature sections">
-          <a href="#core-engine" class="jump-pill">Core Engine &amp; Cloud APIs</a>
+          <a href="#core-engine" class="jump-pill is-active">Core Engine &amp; Cloud APIs</a>
           <a href="#tools-suite" class="jump-pill">18 Built-in Tools &amp; 17 Studios</a>
           <a href="#extensions" class="jump-pill">MCP &amp; Extension System</a>
           <a href="#workspace-privacy" class="jump-pill">Memory, Voice &amp; Privacy</a>
@@ -248,17 +259,17 @@
         <h2 id="hybrid-heading" class="sub-h2">7 Cloud APIs, Dual-Mode Intent Router &amp; Multimodal Input</h2>
         <p class="sub-intro">Switch effortlessly between air-gapped local weights and frontier cloud models — with automatic tool routing, side-by-side comparison, and rich media handling.</p>
         <div class="grid-3">
-          <article class="card">
+          <article class="card reveal">
             <span class="pill">BYOK Cloud Mode</span>
             <h3 class="card-title">7 Cloud APIs + Auto-Detect &amp; Compare</h3>
             <p class="card-text">Connect <strong>Google Gemini</strong>, <strong>Anthropic Claude</strong>, <strong>OpenAI</strong>, <strong>xAI Grok</strong>, <strong>DeepSeek</strong>, <strong>Groq</strong>, and <strong>OpenRouter</strong> (plus Fal &amp; Replicate for cloud media). Includes automatic key provider detection, live model sync, self-healing failover, and side-by-side <strong>Compare Mode</strong>.</p>
           </article>
-          <article class="card">
+          <article class="card reveal reveal-delay-1">
             <span class="pill">Autonomous Orchestration</span>
             <h3 class="card-title">Dual-Mode Intent Router</h3>
             <p class="card-text">Automatically routes prompts to the best enabled built-in tool or connected MCP server — powered by local <strong>Gemma 4 E2B</strong> in Offline Mode or your active cloud model online. Strictly honors your Tools &amp; Skills toggles and Offline switch.</p>
           </article>
-          <article class="card">
+          <article class="card reveal reveal-delay-2">
             <span class="pill">Images, Video &amp; Audio</span>
             <h3 class="card-title">Multimodal Composer &amp; Keyframes</h3>
             <p class="card-text">Direct <code class="inline">Ctrl+V</code> clipboard paste and drag-and-drop for up to <strong>20 attachments / 4 videos</strong>, an in-app <strong>Video Player Lightbox</strong>, universal video-to-keyframes extraction for vision models, and toggleable reasoning for hybrid thinking models.</p>
@@ -279,7 +290,7 @@
         </p>
 
         <!-- Category 1: Knowledge, Research & Data -->
-        <div class="tool-cat-block">
+        <div class="tool-cat-block reveal">
           <div class="tool-cat-head">
             <h3 class="tool-cat-title">Knowledge, Research &amp; Data</h3>
             <span class="tool-cat-count">5 built-in tools</span>
@@ -348,7 +359,7 @@
         </div>
 
         <!-- Category 2: Creative, Audio & Media Studios -->
-        <div class="tool-cat-block">
+        <div class="tool-cat-block reveal">
           <div class="tool-cat-head">
             <h3 class="tool-cat-title">Creative, Audio &amp; Media Studios</h3>
             <span class="tool-cat-count">8 built-in tools</span>
@@ -453,7 +464,7 @@
         </div>
 
         <!-- Category 3: Developer, Sandbox & Evaluation -->
-        <div class="tool-cat-block">
+        <div class="tool-cat-block reveal">
           <div class="tool-cat-head">
             <h3 class="tool-cat-title">Developer, Sandbox &amp; Evaluation</h3>
             <span class="tool-cat-count">6 built-in tools</span>
@@ -534,7 +545,7 @@
         </div>
 
         <!-- Category 4: Autonomous Agents & System Utilities -->
-        <div class="tool-cat-block">
+        <div class="tool-cat-block reveal">
           <div class="tool-cat-head">
             <h3 class="tool-cat-title">Autonomous Agents &amp; System Utilities</h3>
             <span class="tool-cat-count">6 built-in tools</span>
@@ -653,7 +664,12 @@
             <p class="card-text">
               Already use MCP servers in Claude Desktop or Cursor? Paste your <code class="inline">mcpServers</code> block straight into Mika AI's <strong>Add MCP Server &rarr; Paste JSON</strong> tab &mdash; configurations persist locally in <code class="inline">mcp_servers.json</code>:
             </p>
-            <pre class="code-block">{
+            <div class="code-shell">
+              <button type="button" class="code-copy-btn" aria-label="Copy MCP JSON configuration">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+              <pre class="code-block">{
   "mcpServers": {
     "filesystem": {
       "command": "npx",
@@ -661,6 +677,7 @@
     }
   }
 }</pre>
+            </div>
             <p class="card-text">
               Once connected, Mika discovers every exposed tool via <code class="inline">tools/list</code> and routes natural-language prompts directly to <code class="inline">mcp:&lt;server&gt;:&lt;tool&gt;</code>.
             </p>
@@ -668,19 +685,19 @@
         </div>
 
         <div class="grid-3" style="margin-top:22px;">
-          <article class="card">
+          <article class="card reveal">
             <span class="pill">Reusable Personas</span>
             <h3 class="card-title">Custom AI Skills &amp; Tool Switches</h3>
             <p class="card-text">Create, edit, search, and color-tag custom system-instruction skills locally alongside 4 built-in personas (Senior Code Reviewer, YouTube Script Writer, Deep Research Analyst, Bangla &harr; English Translator) plus individual on/off switches for every local tool.</p>
           </article>
 
-          <article class="card">
+          <article class="card reveal reveal-delay-1">
             <span class="pill">1-Click Offline Engines</span>
             <h3 class="card-title">Modular Local Engine Manager</h3>
             <p class="card-text">Install or clean up optional offline neural weights from <strong>Settings &rarr; Offline Studio Engines</strong>: <strong>Whisper STT</strong> (<code class="inline">tiny</code>, <code class="inline">base</code>, <code class="inline">small</code>), <strong>Kokoro-82M Neural TTS</strong>, and <strong>RapidOCR</strong> with live progress and disk-usage tracking.</p>
           </article>
 
-          <article class="card">
+          <article class="card reveal reveal-delay-2">
             <span class="pill">Developer Extensibility</span>
             <h3 class="card-title">OpenAI Gateway &amp; MIT Source</h3>
             <p class="card-text">Connect external coding editors via <code class="inline">/v1/chat/completions</code> or extend Mika from source by adding a React studio entry in <code class="inline">studioRegistry.js</code> and mounting a Flask blueprint alongside the 30 modular backend routes.</p>
@@ -697,19 +714,19 @@
         <h2 id="workspace-heading" class="sub-h2">Long-Term Memory, Voice, Localization &amp; Local-First Privacy</h2>
         <p class="sub-intro">Engineered so your chats, files, keys, and memories stay strictly on your own computer &mdash; wrapped in an adaptive Dark and Light desktop UI.</p>
         <div class="grid-3">
-          <article class="card">
+          <article class="card reveal">
             <span class="pill">Mem0-Style Local Memory</span>
             <h3 class="card-title">SQLite + FTS5 Memory &amp; Personalization</h3>
             <p class="card-text">Remembers your preferences, projects, facts, and workflows inside local <code class="inline">mika_memory.db</code> with a strict secret filter that blocks API keys, tokens, and passwords from ever being saved &mdash; plus custom instructions and tone presets.</p>
           </article>
 
-          <article class="card">
+          <article class="card reveal reveal-delay-1">
             <span class="pill">Adaptive UI &middot; 7 Languages</span>
             <h3 class="card-title">Dark, Light, Wallpapers &amp; i18n</h3>
             <p class="card-text">Switch between obsidian Dark Mode, Light Mode, or custom wallpapers with 6 Accent Themes (Emerald, Ocean, Violet, Rose, Amber, Slate), 8 welcome mascots + custom upload, and full UI localization in English, Bengali, Spanish, French, German, Japanese, and Chinese.</p>
           </article>
 
-          <article class="card">
+          <article class="card reveal reveal-delay-2">
             <span class="pill">Zero Cloud Lock-in</span>
             <h3 class="card-title">100% On-Device Storage &amp; Privacy Chat</h3>
             <p class="card-text">Chats, masked <code class="inline">.vault</code> API keys, and GGUF weights stay strictly in your OS user data directory over <code class="inline">127.0.0.1</code>. Enable <strong>Temporary Chat</strong> for zero-history sessions, export local backups, and navigate fast with <code class="inline">Ctrl+K</code> &amp; <code class="inline">Ctrl+U</code>.</p>
@@ -789,5 +806,6 @@
   </footer>
 
   <script src="site-theme.js"></script>
+  <script src="ui-polish.js" defer></script>
 </body>
 </html>

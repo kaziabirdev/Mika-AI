@@ -57,6 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site-subpage.css">
+  <link rel="stylesheet" href="ui-polish.css">
 </head>
 <body>
   <div class="page-ambient" aria-hidden="true"></div>
@@ -77,9 +78,19 @@
         </div>
       </div>
       <div class="nav-right">
-        <button id="themeToggleBtn" type="button" class="nav-icon-btn theme-toggle-btn" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
-          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <button id="themeToggleBtn" type="button" class="nav-icon-btn theme-toggle-btn theme-pill-toggle" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
+          <span class="theme-pill-track" aria-hidden="true">
+            <span class="theme-track-glyph theme-track-glyph--moon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </span>
+            <span class="theme-track-glyph theme-track-glyph--sun">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </span>
+            <span class="theme-pill-thumb">
+              <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </span>
+          </span>
         </button>
         <a href="https://github.com/kaziabirdev/Mika-AI-OpenSource" target="_blank" rel="noopener" class="nav-icon-btn nav-github-btn" aria-label="Mika AI on GitHub" title="GitHub Repository">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
@@ -133,7 +144,7 @@
     <section class="sub-section" aria-labelledby="local-models-heading">
       <div class="container">
         <div class="grid-2">
-          <article class="card">
+          <article class="card reveal">
             <span class="pill">Step 1 &middot; Offline Models</span>
             <h2 id="local-models-heading" class="card-title">Running Local GGUF Models</h2>
             <ul class="check-list">
@@ -144,7 +155,7 @@
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card reveal reveal-delay-1">
             <span class="pill">Step 2 &middot; BYOK Cloud APIs</span>
             <h2 class="card-title">Adding Gemini, Claude, OpenAI &amp; Groq Keys</h2>
             <ul class="check-list">
@@ -161,25 +172,37 @@
     <section class="sub-section sub-section-alt" aria-labelledby="sandbox-docs-heading">
       <div class="container">
         <div class="grid-2">
-          <article class="card">
+          <article class="card reveal">
             <span class="pill">Step 3 &middot; Python Sandbox</span>
             <h2 id="sandbox-docs-heading" class="card-title">Using the Local Python Sandbox</h2>
             <p class="card-text">Type <code class="inline">@sandbox</code> in the composer to execute Python locally with <code class="inline">numpy</code>, <code class="inline">pandas</code>, <code class="inline">scipy</code>, and <code class="inline">matplotlib</code>, or click <strong>Run in Sandbox</strong> on any Python code block.</p>
-            <pre class="code-block">@sandbox Mount sales.csv, compute monthly growth with pandas,
+            <div class="code-shell">
+              <button type="button" class="code-copy-btn" aria-label="Copy sandbox prompt">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+              <pre class="code-block">@sandbox Mount sales.csv, compute monthly growth with pandas,
 and plot a clean bar chart using matplotlib.</pre>
+            </div>
             <p class="card-text">Generated plots render inline inside the sandbox preview pane and can be downloaded directly as high-DPI PNG images.</p>
           </article>
 
-          <article class="card">
+          <article class="card reveal reveal-delay-1">
             <span class="pill">Developers &middot; From Source</span>
             <h2 class="card-title">Running Mika AI From Source</h2>
             <p class="card-text">Audit or customize the React + Python codebase (MIT License) with Python 3.10+ and Node.js 20+:</p>
-            <pre class="code-block">git clone https://github.com/kaziabirdev/Mika-AI-OpenSource.git
+            <div class="code-shell">
+              <button type="button" class="code-copy-btn" aria-label="Copy install from source commands">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+              <pre class="code-block">git clone https://github.com/kaziabirdev/Mika-AI-OpenSource.git
 cd Mika-AI-OpenSource
 python3 -m venv backend/venv &amp;&amp; source backend/venv/bin/activate
 pip install -r backend/requirements.txt
 npm --prefix frontend ci &amp;&amp; npm --prefix frontend run build
 python launcher.py</pre>
+            </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
               <a href="download.html" class="btn-primary">Download Native Installers</a>
               <a href="features.html" class="btn-secondary">Explore Features</a>
@@ -192,7 +215,7 @@ python launcher.py</pre>
     <section class="sub-section" id="tools-and-extensions" aria-labelledby="tools-docs-heading">
       <div class="container">
         <div class="grid-2">
-          <article class="card">
+          <article class="card reveal">
             <span class="pill">Step 4 &middot; Built-in Tools &amp; Studios</span>
             <h2 id="tools-docs-heading" class="card-title">Using the 18 Built-in Tools &amp; 17 Studios</h2>
             <p class="card-text">
@@ -206,7 +229,7 @@ python launcher.py</pre>
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card reveal reveal-delay-1">
             <span class="pill">Step 5 &middot; MCP &amp; Custom Skills</span>
             <h2 class="card-title">Adding MCP Extensions, Skills &amp; Offline Engines</h2>
             <p class="card-text">
@@ -218,6 +241,20 @@ python launcher.py</pre>
               <li><strong>Custom AI Skills:</strong> Open <strong>Tools &amp; Skills &rarr; Custom Skills &rarr; Create Skill</strong> to save reusable system prompts with custom accent colors.</li>
               <li><strong>Offline Studio Engines:</strong> Manage 1-click local weights for <strong>Whisper STT</strong>, <strong>Kokoro-82M TTS</strong>, and <strong>RapidOCR</strong> under <strong>Settings &rarr; Offline Studio Engines</strong>.</li>
             </ul>
+            <div class="code-shell">
+              <button type="button" class="code-copy-btn" aria-label="Copy MCP JSON configuration">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+              <pre class="code-block">{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    }
+  }
+}</pre>
+            </div>
           </article>
         </div>
       </div>
@@ -289,5 +326,6 @@ python launcher.py</pre>
   </footer>
 
   <script src="site-theme.js"></script>
+  <script src="ui-polish.js" defer></script>
 </body>
 </html>

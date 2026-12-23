@@ -1,0 +1,763 @@
+/* ==========================================================================
+   Mika AI — Cohesive UI Polish & Flagship Micro-Interactions
+   1. Mouse-Following Spotlight Bento Cards (Aceternity-style)
+   2. Liquid Tactile Theme Toggle (Bencho-style)
+   3. Sliding Pill Indicators for Nav & Section Tabs (Transitions.dev-style)
+   4. Animated Number Pop-In Counters
+   5. Tactile Copy-to-Clipboard Toast Notifications & Scroll Reveal
+   ========================================================================== */
+
+:root {
+  --polish-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --polish-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spotlight-surface: rgba(52, 211, 153, 0.11);
+  --spotlight-surface-alt: rgba(6, 182, 212, 0.045);
+  --spotlight-border-hot: rgba(52, 211, 153, 0.72);
+  --spotlight-border-mid: rgba(16, 185, 129, 0.24);
+  --nav-pill-bg: rgba(255, 255, 255, 0.085);
+  --nav-pill-border: rgba(255, 255, 255, 0.11);
+  --tab-pill-bg: rgba(16, 185, 129, 0.16);
+  --tab-pill-border: rgba(16, 185, 129, 0.45);
+  --toast-bg: rgba(18, 18, 23, 0.92);
+  --toast-border: rgba(52, 211, 153, 0.34);
+  --toast-text: #FAFAFA;
+  --toast-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+html[data-theme="light"] {
+  --spotlight-surface: rgba(16, 185, 129, 0.095);
+  --spotlight-surface-alt: rgba(37, 99, 235, 0.035);
+  --spotlight-border-hot: rgba(5, 150, 105, 0.62);
+  --spotlight-border-mid: rgba(16, 185, 129, 0.22);
+  --nav-pill-bg: rgba(15, 23, 42, 0.065);
+  --nav-pill-border: rgba(15, 23, 42, 0.09);
+  --tab-pill-bg: rgba(16, 185, 129, 0.12);
+  --tab-pill-border: rgba(16, 185, 129, 0.44);
+  --toast-bg: rgba(255, 255, 255, 0.96);
+  --toast-border: rgba(16, 185, 129, 0.38);
+  --toast-text: #0F172A;
+  --toast-shadow: 0 18px 42px -14px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.06) inset;
+}
+
+/* ==========================================================================
+   1. MOUSE-FOLLOWING SPOTLIGHT BENTO CARDS (Aceternity-style)
+   ========================================================================== */
+.bento-card,
+.trust-card,
+.compare-card,
+.product-card,
+.tools-strip,
+.os-download-box,
+.os-info-block,
+.card,
+.tool-card,
+.stat-box,
+.release-card {
+  position: relative;
+  overflow: hidden;
+  --mouse-x: -999px;
+  --mouse-y: -999px;
+  --spotlight-alpha: 0;
+}
+
+/* Luminous radial border edge (1px masked perimeter ring) */
+.bento-card::before,
+.trust-card::before,
+.compare-card::before,
+.product-card::before,
+.tools-strip::before,
+.os-download-box::before,
+.os-info-block::before,
+.card::before,
+.tool-card::before,
+.stat-box::before,
+.release-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    300px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-border-hot) 0%,
+    var(--spotlight-border-mid) 44%,
+    transparent 74%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: var(--spotlight-alpha);
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.32s var(--polish-ease);
+}
+
+/* Subtle radial surface sheen */
+.bento-card::after,
+.trust-card::after,
+.compare-card::after,
+.product-card::after,
+.tools-strip::after,
+.os-download-box::after,
+.os-info-block::after,
+.card::after,
+.tool-card::after,
+.stat-box::after,
+.release-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    460px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-surface) 0%,
+    var(--spotlight-surface-alt) 42%,
+    transparent 72%
+  );
+  opacity: var(--spotlight-alpha);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.36s var(--polish-ease);
+}
+
+.is-spotlight-active {
+  --spotlight-alpha: 1;
+}
+
+.bento-card:hover::before,
+.trust-card:hover::before,
+.product-card:hover::before {
+  opacity: var(--spotlight-alpha);
+}
+
+/* Keep interactive links/buttons inside cards cleanly clickable above sheen */
+.bento-card > *,
+.trust-card > *,
+.compare-card > *,
+.product-card > *,
+.tools-strip > *,
+.os-download-box > *,
+.os-info-block > *,
+.card > *,
+.tool-card > *,
+.stat-box > *,
+.release-card > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* ==========================================================================
+   2. LIQUID TACTILE THEME TOGGLE (Bencho-style)
+   ========================================================================== */
+.theme-toggle-btn.theme-pill-toggle {
+  width: 58px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 9999px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 4px 12px -4px rgba(0, 0, 0, 0.55);
+  transition:
+    background-color 0.32s var(--polish-ease),
+    border-color 0.28s var(--polish-ease),
+    box-shadow 0.28s var(--polish-ease),
+    transform 0.22s var(--polish-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle-btn.theme-pill-toggle:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(52, 211, 153, 0.42);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 0 18px -6px rgba(16, 185, 129, 0.5);
+}
+
+.theme-toggle-btn.theme-pill-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-pill-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+/* Ambient faint track hints on opposite sides */
+.theme-track-glyph {
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(161, 161, 170, 0.55);
+  transition: opacity 0.3s var(--polish-ease), transform 0.35s var(--polish-spring);
+  pointer-events: none;
+}
+
+.theme-track-glyph--moon {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.theme-track-glyph--sun {
+  opacity: 0.72;
+  transform: scale(1);
+}
+
+html[data-theme="light"] .theme-track-glyph--moon {
+  opacity: 0.7;
+  color: #64748B;
+  transform: scale(1);
+}
+
+html[data-theme="light"] .theme-track-glyph--sun {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+/* Sliding liquid thumb */
+.theme-pill-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(155deg, #272730 0%, #14141A 100%);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #6EE7B7;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 4px 12px -2px rgba(0, 0, 0, 0.65),
+    0 0 12px -3px rgba(16, 185, 129, 0.5);
+  transform: translate3d(0, 0, 0);
+  transform-origin: center;
+  transition:
+    transform 0.44s var(--polish-spring),
+    width 0.22s var(--polish-ease),
+    background 0.32s var(--polish-ease),
+    border-color 0.32s var(--polish-ease),
+    color 0.3s var(--polish-ease),
+    box-shadow 0.32s var(--polish-ease);
+}
+
+/* Liquid stretch on press (Bencho tactile squish) */
+.theme-toggle-btn.theme-pill-toggle:active .theme-pill-thumb {
+  width: 31px;
+}
+
+html[data-theme="light"] .theme-toggle-btn.theme-pill-toggle:active .theme-pill-thumb {
+  transform: translate3d(19px, 0, 0);
+}
+
+/* Morphing Sun & Moon SVGs inside the thumb */
+.theme-toggle-btn.theme-pill-toggle .icon-moon,
+.theme-toggle-btn.theme-pill-toggle .icon-sun,
+html[data-theme="light"] .theme-toggle-btn.theme-pill-toggle .icon-moon,
+html[data-theme="light"] .theme-toggle-btn.theme-pill-toggle .icon-sun {
+  display: block;
+  position: absolute;
+  transition:
+    opacity 0.28s var(--polish-ease),
+    transform 0.44s var(--polish-spring);
+}
+
+/* Dark Mode active state: Moon visible in thumb */
+.theme-toggle-btn.theme-pill-toggle .icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle-btn.theme-pill-toggle .icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.45);
+}
+
+/* Light Mode active state: Thumb glides right, Sun morphs in */
+html[data-theme="light"] .theme-toggle-btn.theme-pill-toggle {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.13);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.08) inset,
+    0 2px 8px -3px rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .theme-toggle-btn.theme-pill-toggle:hover {
+  background: rgba(15, 23, 42, 0.09);
+  border-color: rgba(16, 185, 129, 0.48);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06) inset,
+    0 0 16px -5px rgba(16, 185, 129, 0.38);
+}
+
+html[data-theme="light"] .theme-pill-thumb {
+  transform: translate3d(24px, 0, 0);
+  background: linear-gradient(155deg, #FFFFFF 0%, #F1F5F9 100%);
+  border-color: rgba(16, 185, 129, 0.44);
+  color: #D97706;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 4px 10px -2px rgba(15, 23, 42, 0.18),
+    0 0 12px -3px rgba(245, 158, 11, 0.35);
+}
+
+html[data-theme="light"] .theme-toggle-btn.theme-pill-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.45);
+}
+
+html[data-theme="light"] .theme-toggle-btn.theme-pill-toggle .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle-btn.theme-pill-toggle.is-switching .theme-pill-thumb {
+  filter: brightness(1.08);
+}
+
+/* Tactile press feel on mobile theme button */
+.mobile-theme-btn {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.18s var(--polish-spring);
+}
+.mobile-theme-btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 760px) {
+  .theme-toggle-btn.theme-pill-toggle {
+    width: 52px;
+    height: 32px;
+    padding: 3px;
+  }
+  .theme-pill-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  .theme-toggle-btn.theme-pill-toggle:active .theme-pill-thumb {
+    width: 28px;
+  }
+  html[data-theme="light"] .theme-pill-thumb {
+    transform: translate3d(20px, 0, 0);
+  }
+  html[data-theme="light"] .theme-toggle-btn.theme-pill-toggle:active .theme-pill-thumb {
+    transform: translate3d(16px, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   3. SLIDING PILL INDICATOR FOR NAV & SECTION TABS (Transitions.dev-style)
+   ========================================================================== */
+.nav-links {
+  position: relative;
+  gap: 6px;
+}
+
+.nav-links .nav-link {
+  position: relative;
+  z-index: 1;
+  padding: 6px 12px;
+  border-radius: 9999px;
+}
+
+/* Shared sliding indicator base */
+.sliding-pill-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width, height, opacity;
+  transition:
+    transform 0.36s var(--polish-spring),
+    width 0.34s var(--polish-ease),
+    height 0.34s var(--polish-ease),
+    opacity 0.22s var(--polish-ease);
+}
+
+.sliding-pill-indicator.is-visible {
+  opacity: 1;
+}
+
+.sliding-pill-indicator.is-instant {
+  transition: none !important;
+}
+
+/* Variant A: Navbar sliding pill */
+.sliding-pill-indicator--nav {
+  background: var(--nav-pill-bg);
+  border: 1px solid var(--nav-pill-border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+/* Variant B: Video Mode Switcher (.video-mode-switch) */
+.video-mode-switch.has-sliding-pill {
+  position: relative;
+}
+
+.video-mode-switch.has-sliding-pill .video-mode-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+.sliding-pill-indicator--video {
+  background: var(--accent);
+  box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.55);
+}
+
+html[data-theme="light"] .sliding-pill-indicator--video {
+  background: #0F172A;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.38);
+}
+
+/* Variant C: OS Matrix Tabs (.os-tabs) */
+.os-tabs.has-sliding-pill {
+  position: relative;
+}
+
+.os-tabs.has-sliding-pill .os-tab {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.sliding-pill-indicator--os {
+  border-radius: 10px;
+  background: var(--accent);
+  box-shadow: 0 4px 16px -4px rgba(16, 185, 129, 0.55);
+}
+
+/* Variant D: Video Chapter Pills (.demo-chapters-list) */
+.demo-chapters-list.has-sliding-pill {
+  position: relative;
+}
+
+.demo-chapters-list.has-sliding-pill .demo-chapter-pill {
+  position: relative;
+  z-index: 1;
+}
+
+.demo-chapters-list.has-sliding-pill .demo-chapter-pill.is-active,
+.demo-chapters-list.has-sliding-pill .demo-chapter-pill.is-active:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="light"] .demo-chapters-list.has-sliding-pill .demo-chapter-pill.is-active,
+html[data-theme="light"] .demo-chapters-list.has-sliding-pill .demo-chapter-pill.is-active:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.sliding-pill-indicator--chapters {
+  background: var(--tab-pill-bg);
+  border: 1px solid var(--tab-pill-border);
+  box-shadow: 0 8px 22px -12px rgba(16, 185, 129, 0.55);
+}
+
+/* Variant E: Feature Section Jump Tabs (.jump-pills) */
+.jump-pills.has-sliding-pill {
+  position: relative;
+}
+
+.jump-pills.has-sliding-pill .jump-pill {
+  position: relative;
+  z-index: 1;
+}
+
+.jump-pills.has-sliding-pill .jump-pill.is-active,
+.jump-pills.has-sliding-pill .jump-pill.is-active:hover {
+  color: #FFFFFF;
+  border-color: transparent;
+  background: transparent;
+}
+
+html[data-theme="light"] .jump-pills.has-sliding-pill .jump-pill.is-active,
+html[data-theme="light"] .jump-pills.has-sliding-pill .jump-pill.is-active:hover {
+  color: #064E3B;
+  border-color: transparent;
+  background: transparent;
+}
+
+.sliding-pill-indicator--jump {
+  background: var(--tab-pill-bg);
+  border: 1px solid var(--tab-pill-border);
+  box-shadow: 0 6px 18px -10px rgba(16, 185, 129, 0.45);
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    gap: 2px;
+  }
+  .nav-links .nav-link {
+    padding: 6px 10px;
+  }
+}
+
+/* ==========================================================================
+   4. ANIMATED NUMBER POP-IN COUNTERS
+   ========================================================================== */
+.count-num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  transform-origin: center bottom;
+}
+
+.trust-figure .count-num {
+  background: linear-gradient(135deg, #FFFFFF 35%, #6EE7B7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .trust-figure .count-num {
+  background: linear-gradient(135deg, #0F172A 30%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.count-num.is-pop-done {
+  animation: mikaCounterPop 0.46s var(--polish-spring);
+}
+
+@keyframes mikaCounterPop {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   5. TACTILE COPY BUTTONS, FLOATING TOAST PILL & SCROLL REVEAL
+   ========================================================================== */
+.code-shell {
+  position: relative;
+  max-width: 100%;
+}
+
+.code-shell .code-block {
+  padding-right: 84px;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #D4D4D8;
+  background: rgba(24, 24, 30, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.16s var(--polish-spring);
+}
+
+.code-copy-btn:hover {
+  color: #FFFFFF;
+  background: rgba(39, 39, 48, 0.96);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.code-copy-btn:active,
+.copy-btn:active {
+  transform: scale(0.94);
+}
+
+.code-copy-btn.is-copied,
+.copy-btn.is-copied {
+  color: #34D399 !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+  background: rgba(16, 185, 129, 0.15) !important;
+}
+
+html[data-theme="light"] .code-copy-btn {
+  color: #334155;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 8px -3px rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .code-copy-btn:hover {
+  color: #0F172A;
+  background: #FFFFFF;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+html[data-theme="light"] .code-copy-btn.is-copied,
+html[data-theme="light"] .copy-btn.is-copied {
+  color: #047857 !important;
+  border-color: rgba(16, 185, 129, 0.48) !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+}
+
+/* Bencho-style Floating Toast Pill */
+.mika-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 9999px;
+  background: var(--toast-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--toast-border);
+  box-shadow: var(--toast-shadow);
+  color: var(--toast-text);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-50%, 18px, 0) scale(0.94);
+  transition:
+    opacity 0.26s var(--polish-ease),
+    transform 0.36s var(--polish-spring),
+    visibility 0.26s ease;
+}
+
+.mika-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.mika-toast.is-bump {
+  transform: translate3d(-50%, -2px, 0) scale(1.03);
+}
+
+.mika-toast-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  color: var(--accent-bright);
+  flex-shrink: 0;
+}
+
+html[data-theme="light"] .mika-toast-icon {
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+
+/* Sub-pages Progressive Scroll Reveal (matches index.html seamlessly) */
+html.js-reveal .reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.56s var(--polish-ease),
+    transform 0.56s var(--polish-ease);
+  will-change: auto;
+}
+
+html.js-reveal .reveal-delay-1.is-revealed { transition-delay: 65ms; }
+html.js-reveal .reveal-delay-2.is-revealed { transition-delay: 130ms; }
+html.js-reveal .reveal-delay-3.is-revealed { transition-delay: 195ms; }
+
+/* ==========================================================================
+   ACCESSIBILITY: STRICT REDUCED MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .bento-card::before,
+  .trust-card::before,
+  .compare-card::before,
+  .product-card::before,
+  .tools-strip::before,
+  .os-download-box::before,
+  .os-info-block::before,
+  .card::before,
+  .tool-card::before,
+  .stat-box::before,
+  .release-card::before,
+  .bento-card::after,
+  .trust-card::after,
+  .compare-card::after,
+  .product-card::after,
+  .tools-strip::after,
+  .os-download-box::after,
+  .os-info-block::after,
+  .card::after,
+  .tool-card::after,
+  .stat-box::after,
+  .release-card::after {
+    transition: none !important;
+  }
+
+  .theme-toggle-btn.theme-pill-toggle,
+  .theme-pill-thumb,
+  .theme-toggle-btn.theme-pill-toggle .icon-moon,
+  .theme-toggle-btn.theme-pill-toggle .icon-sun,
+  .sliding-pill-indicator,
+  .mika-toast,
+  .count-num {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+
+  html.js-reveal .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
