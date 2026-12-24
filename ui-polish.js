@@ -33,6 +33,8 @@
     if (!cards.length) return;
 
     cards.forEach(function (card) {
+      if (card.dataset.spotlightBound === '1') return;
+      card.dataset.spotlightBound = '1';
       var rafId = 0;
       var clientX = 0;
       var clientY = 0;
@@ -591,6 +593,7 @@
   }
 
   window.MikaUI = {
-    showToast: showToast
+    showToast: showToast,
+    refreshSpotlight: initSpotlightCards
   };
 })();
