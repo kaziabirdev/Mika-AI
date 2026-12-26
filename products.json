@@ -46,5 +46,19 @@
     "repoUrl": "https://github.com/kaziabirdev/zerixa",
     "badges": ["Windows", "Photo AI", "Batch Mode"],
     "icon": "image"
+  },
+  {
+    "id": "calmminutes",
+    "name": "CalmMinutes",
+    "tagline": "Meeting minutes, minus the bot.",
+    "description": "Privacy-first local meeting transcriber and AI note-taker for Windows, Mac, and Ubuntu. Records both sides without a bot, then turns meetings into transcripts and AI minutes entirely on your own computer — free and open source.",
+    "category": "Desktop AI",
+    "status": "New · Free",
+    "url": "https://kaziabirdev.github.io/CalmMinutes/",
+    "repoUrl": "https://github.com/kaziabirdev/CalmMinutes",
+    "downloadUrl": "https://github.com/kaziabirdev/CalmMinutes/releases/tag/cross-platform-1.2.0-test",
+    "supportUrl": "https://buymeacoffee.com/mika_ai",
+    "badges": ["Windows · Mac · Ubuntu", "Offline AI", "Open Source MIT"],
+    "icon": "waveform"
   }
 ]
